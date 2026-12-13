@@ -1,4 +1,5 @@
 ---
+import { PERSON_ID } from "../lib/schema";
 import Layout from "../layouts/layout.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
@@ -42,24 +43,7 @@ const contactPageSchema = {
   "@type": "ContactPage",
   name: "Contacto - Sebastián Armijos",
   url: new URL(Astro.url.pathname, Astro.site).toString(),
-  mainEntity: {
-    "@type": "Person",
-    name: "Sebastián Armijos",
-    email: "contacto@sebasarmijos.dev",
-    telephone: "+593964085651",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Cuenca",
-      addressRegion: "Azuay",
-      addressCountry: "EC",
-    },
-    sameAs: [
-      "https://www.linkedin.com/in/sebastian-armijos-467b171b2/",
-      "https://github.com/sebastian8080",
-      "https://www.facebook.com/sebastian.armijos.56/",
-      "https://www.instagram.com/sebastian.armijos/",
-    ],
-  },
+  mainEntity: { "@id": PERSON_ID },
 };
 ---
 

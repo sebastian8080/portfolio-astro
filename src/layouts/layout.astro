@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsapp from "../components/FloatingWhatsapp.astro";
 import { ClientRouter } from "astro:transitions";
+import { personSchema, businessSchema } from "../lib/schema";
 interface Props {
   title: string;
   description: string;
@@ -26,6 +27,14 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// Entidades globales (persona y negocio). Las páginas las referencian por @id.
+const siteEntitiesSchema = {
+  "@context": "https://schema.org",
+  "@graph": [personSchema(), businessSchema()].map(
+    ({ "@context": _context, ...entity }) => entity,
+  ),
+};
 const ogImage = new URL(image, Astro.site);
 ---
 
@@ -143,6 +152,11 @@ const ogImage = new URL(image, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={title} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(siteEntitiesSchema)}
+    />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XPKFS7PGHY"

@@ -7,79 +7,18 @@ import WhyChooseMe from "../components/WhyChooseMe.astro";
 import WorkProcess from "../components/WorkProcess.astro";
 import TechStack from "../components/TechStack.astro";
 import FreeAuditCTA from "../components/FreeAuditCTA.astro";
+import { services, serviceUrl } from "../config/services";
 
-// Datos para la sección "Cómo puedo ayudarte" (para el componente Gallery)
-const servicesGallery = [
-  {
-    src: "/assets/desarrollo-web-profesional.webp",
-    alt: "Desarrollo Web Profesional",
-    title: "Desarrollo Web Profesional",
-    href: "/servicios/desarrollo-web-profesional",
-  },
-  {
-    src: "/assets/auditoria-tecnica.webp",
-    alt: "Auditoría Técnica",
-    title: "Auditoría Técnica",
-    href: "/servicios/auditoria-tecnica",
-  },
-  {
-    src: "/assets/optimizacion-motores-busqueda-seo.webp",
-    alt: "Posicionamiento SEO",
-    title: "Posicionamiento SEO",
-    href: "/servicios/posicionamiento-seo",
-  },
-];
+// Galería "Cómo puedo ayudarte": sale de la configuración central de servicios.
+const servicesGallery = services.map((service) => ({
+  src: service.imagenHome ?? service.imagen,
+  alt: service.nombre,
+  title: service.nombre,
+  href: serviceUrl(service),
+}));
 
 const videoBannerHomePath = "/assets/video/video-banner-home.mp4";
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Sebastián Armijos — Desarrollador Web en Cuenca",
-  url: "https://sebasarmijos.dev",
-  telephone: "+593964085651",
-  description:
-    "Desarrollador Web y Consultor SEO en Cuenca, Ecuador. Especializado en Astro, Laravel, SEO técnico y soluciones digitales a medida para empresas y emprendedores de todo el país.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Cuenca",
-    addressRegion: "Azuay",
-    addressCountry: "EC",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: -2.9001,
-    longitude: -79.0059,
-  },
-  areaServed: [
-    { "@type": "Country", name: "Ecuador" },
-    { "@type": "City", name: "Quito" },
-    { "@type": "City", name: "Guayaquil" },
-    { "@type": "City", name: "Cuenca" },
-    { "@type": "City", name: "Ambato" },
-    { "@type": "City", name: "Loja" },
-    { "@type": "City", name: "Machala" },
-  ],
-  priceRange: "$$",
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Servicios de Desarrollo Web",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Desarrollo Web Profesional" },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Posicionamiento SEO" },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Auditoría Técnica Web" },
-      },
-    ],
-  },
-};
 ---
 
 <Layout
@@ -203,9 +142,4 @@ const localBusinessSchema = {
 
   <FAQSection />
   <HomeBlogSection />
-
-  <script
-    type="application/ld+json"
-    set:html={JSON.stringify(localBusinessSchema)}
-  />
 </Layout>

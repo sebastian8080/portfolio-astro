@@ -8,73 +8,21 @@ import FAQSection from "../../components/FAQSection.astro";
 import FreeAuditCTA from "../../components/FreeAuditCTA.astro";
 import HomeBlogSection from "../../components/HomeBlogSection.astro";
 
-//Definicion de servicios
-const services = [
-  {
-    id: "1",
-    nombre: "Desarrollo Web Profesional",
-    descripcion:
-      "Creamos sitios web modernos, responsivos y optimizados para cualquier dispositivo, enfocados en la experiencia de usuario y la estética.",
-    highlights: [
-      "Diseño a medida, sin plantillas genéricas",
-      "Sitios rápidos (95+ en PageSpeed)",
-      "Responsivo en cualquier dispositivo",
-    ],
-    imagen: "/assets/desarrollo-web-profesional.webp",
-    icono: "fas fa-laptop-code",
-    url: "/servicios/desarrollo-web-profesional",
-  },
-  {
-    id: "2",
-    nombre: "Posicionamiento SEO",
-    descripcion:
-      "Mejoramos la visibilidad de tu sitio web en los motores de búsqueda para atraer más tráfico orgánico y clientes potenciales.",
-    highlights: [
-      "SEO on-page y estrategia de contenido",
-      "Link building y análisis de competencia",
-      "Reportes claros de tráfico y posiciones",
-    ],
-    imagen: "/assets/optimizacion-motores-busqueda-seo.webp",
-    icono: "fas fa-search",
-    url: "/servicios/posicionamiento-seo",
-  },
-  {
-    id: "3",
-    nombre: "Auditoría Técnica",
-    descripcion:
-      "Identificar y solucionar los problemas técnicos de SEO que afectan la visibilidad de un sitio web.",
-    highlights: [
-      "Revisión de Core Web Vitals y velocidad",
-      "Detección de errores de indexación",
-      "Informe priorizado con plan de acción",
-    ],
-    imagen: "/assets/servicio-de-auditoria-tecnica.webp",
-    icono: "fa-solid fa-bug",
-    url: "/servicios/auditoria-tecnica",
-  },
-];
+import { services as serviceConfig, serviceUrl } from "../../config/services";
+import { serviceListSchema } from "../../lib/schema";
+
+const services = serviceConfig.map((service) => ({
+  ...service,
+  url: serviceUrl(service),
+}));
 
 // Guía rápida para ayudar a elegir el servicio correcto
-const guideCards = [
-  {
-    icon: "fa-solid fa-globe",
-    title: "No tengo un sitio web (o el que tengo ya quedó obsoleto)",
-    service: "Desarrollo Web Profesional",
-    url: "/servicios/desarrollo-web-profesional",
-  },
-  {
-    icon: "fa-solid fa-magnifying-glass-chart",
-    title: "Tengo un sitio, pero no aparece en Google ni me trae clientes",
-    service: "Posicionamiento SEO",
-    url: "/servicios/posicionamiento-seo",
-  },
-  {
-    icon: "fa-solid fa-bug",
-    title: "Mi sitio es lento o tiene errores que no sé identificar",
-    service: "Auditoría Técnica",
-    url: "/servicios/auditoria-tecnica",
-  },
-];
+const guideCards = services.map((service) => ({
+  icon: service.guide.icon,
+  title: service.guide.situation,
+  service: service.nombre,
+  url: service.url,
+}));
 
 const servicesFaqs = [
   {
@@ -104,28 +52,7 @@ const servicesFaqs = [
   },
 ];
 
-const itemListSchema = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  itemListElement: services.map((service, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "Service",
-      name: service.nombre,
-      description: service.descripcion,
-      url: new URL(service.url, Astro.site).toString(),
-      provider: {
-        "@type": "ProfessionalService",
-        name: "Sebastián Armijos — Desarrollador Web en Cuenca",
-      },
-      areaServed: {
-        "@type": "Country",
-        name: "Ecuador",
-      },
-    },
-  })),
-};
+const itemListSchema = serviceListSchema();
 ---
 
 <Layout

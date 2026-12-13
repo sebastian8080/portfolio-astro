@@ -1,4 +1,5 @@
 ---
+import { PERSON_ID } from "../../lib/schema";
 import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Layout from "../../layouts/layout.astro";
@@ -30,11 +31,11 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
 
 // --- Datos estructurados (JSON-LD) ---
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
-const authorPerson = {
-  "@type": "Person",
-  name: entry.data.author,
-  url: new URL("/sobre-mi", Astro.site).toString(),
-};
+// Si el autor es Sebastián, se referencia la entidad global del layout.
+const authorPerson =
+  entry.data.author === "Sebastián Armijos"
+    ? { "@id": PERSON_ID }
+    : { "@type": "Person", name: entry.data.author };
 
 const blogPostingSchema = {
   "@context": "https://schema.org",
@@ -44,11 +45,7 @@ const blogPostingSchema = {
   datePublished: entry.data.pubDate.toISOString(),
   dateModified: (entry.data.updatedDate ?? entry.data.pubDate).toISOString(),
   author: authorPerson,
-  publisher: {
-    "@type": "Person",
-    name: "Sebastián Armijos",
-    url: new URL("/", Astro.site).toString(),
-  },
+  publisher: { "@id": PERSON_ID },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
   inLanguage: "es",
   keywords: entry.data.tags.join(", "),

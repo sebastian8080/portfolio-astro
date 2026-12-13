@@ -2,6 +2,7 @@
 import Layout from "../../layouts/layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import FAQSection from "../../components/FAQSection.astro";
+import { serviceSchema } from "../../lib/schema";
 
 const pageTitle = "Posicionamiento SEO en Ecuador y Cuenca | Sebastián Armijos";
 const pageDescription =
@@ -193,42 +194,16 @@ const seoFaqs = [
   },
 ];
 
-const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
-
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
+const pageSchema = serviceSchema({
   name: "Posicionamiento SEO en Ecuador",
   serviceType: "Posicionamiento SEO",
   description: pageDescription,
-  url: pageUrl,
-  areaServed: [
-    { "@type": "Country", name: "Ecuador" },
-    { "@type": "City", name: "Cuenca" },
-  ],
-  provider: {
-    "@type": "Person",
-    name: "Sebastián Armijos",
-    url: new URL("/sobre-mi", Astro.site).toString(),
-    jobTitle: "Desarrollador web y especialista SEO",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Cuenca",
-      addressRegion: "Azuay",
-      addressCountry: "EC",
-    },
-    sameAs: [
-      "https://www.linkedin.com/in/sebastian-armijos-467b171b2/",
-      "https://github.com/sebastian8080",
-      "https://www.facebook.com/sebastian.armijos.56/",
-      "https://www.instagram.com/sebastian.armijos/",
-    ],
-  },
-};
+  path: Astro.url.pathname,
+});
 ---
 
 <Layout title={pageTitle} description={pageDescription}>
-  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
   <Breadcrumb
     items={[
