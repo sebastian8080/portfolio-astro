@@ -1,9 +1,17 @@
 ---
 import Layout from "../layouts/layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+
+// TODO Sebastián: añadir proyectos reales (capturas, stack, resultado).
+// Mientras la página esté vacía queda con noindex y fuera del sitemap para
+// no indexar contenido escaso.
 ---
 
-<Layout title="Mis Proyectos - Sebastian Armijos">
+<Layout
+  title="Proyectos de Desarrollo Web | Sebastián Armijos"
+  description="Proyectos de desarrollo web y SEO realizados por Sebastián Armijos, desarrollador web en Cuenca, Ecuador."
+  noindex
+>
     <Breadcrumb items={[{ name: "Inicio", href: "/" }, { name: "Proyectos" }]} />
     <h1 class="text-3xl font-bold">Mis Proyectos</h1>
 </Layout>

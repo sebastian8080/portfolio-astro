@@ -13,7 +13,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Páginas de utilidad que no deben indexarse (llevan noindex).
-      filter: (page) => !/\/(gracias|404)\/?$/.test(new URL(page).pathname),
+      filter: (page) => !/\/(gracias|404|proyectos)\/?$/.test(new URL(page).pathname),
     }),
   ],
   markdown: {
