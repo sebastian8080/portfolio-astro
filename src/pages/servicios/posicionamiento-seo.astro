@@ -1,12 +1,235 @@
 ---
 import Layout from "../../layouts/layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
+import FAQSection from "../../components/FAQSection.astro";
+
+const pageTitle = "Posicionamiento SEO en Ecuador y Cuenca | Sebastián Armijos";
+const pageDescription =
+  "Servicio de posicionamiento SEO en Ecuador: SEO técnico, local y de contenidos para que tu negocio aparezca en Google y en las respuestas de IA. Consultor en Cuenca.";
+
+// Afirmaciones verificables (sin cifras inventadas).
+// TODO Sebastián: si quieres mostrar números (proyectos, años de experiencia,
+// etc.), reemplaza estos textos por datos reales.
+const highlights = [
+  { icon: "fa-file-lines", label: "Reportes mensuales" },
+  { icon: "fa-stethoscope", label: "Auditoría técnica inicial" },
+  { icon: "fa-location-dot", label: "SEO local + Google Business Profile" },
+  { icon: "fa-robot", label: "Optimización para respuestas de IA" },
+];
+
+const processSteps = [
+  {
+    icon: "fa-stethoscope",
+    title: "Auditoría",
+    desc: "Reviso tu sitio, tu Search Console y a tu competencia para saber desde dónde partimos y qué está frenando tu visibilidad.",
+  },
+  {
+    icon: "fa-key",
+    title: "Estrategia de palabras clave",
+    desc: "Identifico las búsquedas que hacen tus clientes reales y las priorizo según intención de compra y dificultad.",
+  },
+  {
+    icon: "fa-gears",
+    title: "SEO técnico",
+    desc: "Corrijo velocidad, indexación, estructura de URLs, datos estructurados y versión móvil para que Google rastree tu sitio sin problemas.",
+  },
+  {
+    icon: "fa-pen-nib",
+    title: "Contenido",
+    desc: "Optimizo tus páginas de servicio y creo contenido útil que responde las preguntas de tus clientes antes de que te contacten.",
+  },
+  {
+    icon: "fa-link",
+    title: "Enlaces y autoridad",
+    desc: "Consigo menciones y enlaces de sitios relevantes de tu sector y de tu ciudad, sin prácticas que pongan en riesgo tu dominio.",
+  },
+  {
+    icon: "fa-chart-line",
+    title: "Reporte mensual",
+    desc: "Cada mes recibes un informe con posiciones, tráfico orgánico, consultas generadas, tareas realizadas y próximos pasos.",
+  },
+];
+
+const localSeoItems = [
+  {
+    icon: "fa-store",
+    title: "Google Business Profile",
+    desc: "Configuro y optimizo tu ficha para que aparezcas en Google Maps y en el paquete local cuando alguien busca tu servicio en Cuenca o en tu ciudad.",
+  },
+  {
+    icon: "fa-star",
+    title: "Reseñas",
+    desc: "Te ayudo a crear un sistema sencillo para pedir reseñas a tus clientes y responderlas, una de las señales que más pesan en el SEO local.",
+  },
+  {
+    icon: "fa-address-card",
+    title: "NAP consistente",
+    desc: "Unifico tu nombre, dirección y teléfono en tu web, directorios y redes para que Google confíe en los datos de tu negocio.",
+  },
+  {
+    icon: "fa-map-location-dot",
+    title: "Páginas locales",
+    desc: "Si atiendes varias ciudades de Ecuador, creo páginas específicas con contenido real para cada zona, no copias con el nombre cambiado.",
+  },
+];
+
+const aiSeoItems = [
+  {
+    title: "Contenido citable",
+    desc: "Estructuro tus páginas con respuestas directas al inicio de cada sección, para que ChatGPT, Gemini o los AI Overviews puedan citarlas.",
+  },
+  {
+    title: "Datos estructurados",
+    desc: "Implemento schema (servicios, negocio local, preguntas frecuentes, artículos) para que los buscadores entiendan sin ambigüedad qué ofreces.",
+  },
+  {
+    title: "Entidad de marca",
+    desc: "Refuerzo la coherencia de tu marca en tu web, perfiles y menciones externas, para que la IA te reconozca como una referencia en tu sector.",
+  },
+];
+
+const audiences = [
+  {
+    icon: "fa-shop",
+    title: "Negocios locales",
+    desc: "Clínicas, restaurantes, talleres, estudios jurídicos o tiendas que necesitan que los encuentren en su ciudad.",
+  },
+  {
+    icon: "fa-building",
+    title: "Pequeñas y medianas empresas",
+    desc: "Pymes de Ecuador que quieren dejar de depender solo de anuncios y referidos para conseguir clientes.",
+  },
+  {
+    icon: "fa-earth-americas",
+    title: "Mercado hispano en EE. UU.",
+    desc: "Negocios que atienden a clientes de habla hispana en Estados Unidos y necesitan posicionarse en búsquedas en español.",
+  },
+  {
+    icon: "fa-cart-shopping",
+    title: "Tiendas online",
+    desc: "E-commerce que quieren atraer tráfico orgánico a sus categorías y productos sin pagar por cada clic.",
+  },
+];
+
+// TODO Sebastián: añadir precios reales (o "desde $X/mes") en el campo `price`
+// de cada plan. Mientras sea null se muestra "Precio según propuesta".
+const plans = [
+  {
+    name: "Básico",
+    forWho: "Negocios locales con un sitio pequeño",
+    price: null as string | null,
+    items: [
+      "Auditoría técnica inicial",
+      "Optimización on page de las páginas principales",
+      "Google Business Profile",
+      "Reporte mensual",
+    ],
+  },
+  {
+    name: "Intermedio",
+    forWho: "Pymes que compiten en su ciudad o a nivel país",
+    price: null as string | null,
+    items: [
+      "Todo lo del plan básico",
+      "Investigación de palabras clave",
+      "Contenido mensual para tu blog",
+      "Correcciones de SEO técnico",
+    ],
+  },
+  {
+    name: "Completo",
+    forWho: "Sectores competitivos, varias ciudades o e-commerce",
+    price: null as string | null,
+    items: [
+      "Todo lo del plan intermedio",
+      "Estrategia de enlaces",
+      "SEO local para varias ciudades o países",
+      "Optimización para respuestas de IA",
+    ],
+  },
+];
+
+// TODO Sebastián: añadir caso real con cifras. Mientras sea null, la sección
+// no se muestra en la página.
+const caseStudy = null as null | {
+  client: string;
+  sector: string;
+  city: string;
+  challenge: string;
+  actions: string;
+  results: string;
+};
+
+const seoFaqs = [
+  {
+    question: "¿Cuánto cuesta el posicionamiento SEO en Ecuador?",
+    answer:
+      "Depende de la competencia de tu sector, el tamaño de tu sitio y cuántas ciudades quieres cubrir. Normalmente se trabaja con un <strong>plan mensual</strong> con alcance definido. Antes de empezar reviso tu sitio y te envío una <strong>propuesta con precio cerrado</strong>, sin compromisos.",
+  },
+  {
+    question: "¿Cuánto tarda el SEO en dar resultados?",
+    answer:
+      "Los primeros resultados suelen verse entre los <strong>3 y 6 meses</strong>, y se consolidan a partir de los <strong>12 meses</strong>. El plazo depende de la competencia y del estado inicial de tu web. Las mejoras de SEO técnico y SEO local suelen notarse antes.",
+  },
+  {
+    question: "¿Trabajas con negocios fuera de Cuenca?",
+    answer:
+      "Sí. Estoy en <strong>Cuenca</strong>, donde puedo reunirme contigo en persona, pero trabajo de forma remota con negocios de <strong>todo Ecuador</strong> y con empresas que atienden al <strong>mercado hispano en Estados Unidos</strong>.",
+  },
+  {
+    question: "¿Qué diferencia hay entre el SEO y Google Ads?",
+    answer:
+      "Con <strong>Google Ads</strong> pagas por cada clic y la visibilidad termina cuando se acaba el presupuesto. El <strong>SEO</strong> trabaja tu posicionamiento orgánico: tarda más en arrancar, pero los resultados se mantienen en el tiempo. Lo ideal suele ser combinarlos.",
+  },
+  {
+    question: "¿Qué reportes entregas?",
+    answer:
+      "Cada mes recibes un <strong>reporte</strong> con la evolución de tus posiciones, el tráfico orgánico, los clics e impresiones de Search Console, las consultas generadas, las tareas realizadas y los próximos pasos. Tú mantienes el acceso a tus propias herramientas.",
+  },
+  {
+    question: "¿Optimizas para ChatGPT y los AI Overviews de Google?",
+    answer:
+      "Sí. Además del SEO clásico, trabajo contenido citable, datos estructurados y la entidad de tu marca para que tengas más probabilidades de aparecer en las respuestas de <strong>ChatGPT, Gemini y los AI Overviews</strong>. Si quieres saber más, lee <a href=\"/blog/como-aparecer-en-chatgpt-y-otras-ia\" class=\"text-purple-600 dark:text-purple-400 underline\">cómo aparecer en ChatGPT y otras IA</a>.",
+  },
+];
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Posicionamiento SEO en Ecuador",
+  serviceType: "Posicionamiento SEO",
+  description: pageDescription,
+  url: pageUrl,
+  areaServed: [
+    { "@type": "Country", name: "Ecuador" },
+    { "@type": "City", name: "Cuenca" },
+  ],
+  provider: {
+    "@type": "Person",
+    name: "Sebastián Armijos",
+    url: new URL("/sobre-mi", Astro.site).toString(),
+    jobTitle: "Desarrollador web y especialista SEO",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Cuenca",
+      addressRegion: "Azuay",
+      addressCountry: "EC",
+    },
+    sameAs: [
+      "https://www.linkedin.com/in/sebastian-armijos-467b171b2/",
+      "https://github.com/sebastian8080",
+      "https://www.facebook.com/sebastian.armijos.56/",
+      "https://www.instagram.com/sebastian.armijos/",
+    ],
+  },
+};
 ---
 
-<Layout
-  title="Servicio de Posicionamiento SEO en Google"
-  description="Mejora tu visibilidad en Google con nuestro servicio de posicionamiento SEO en Ecuador. Atrae más tráfico orgánico y supera a tu competencia"
->
+<Layout title={pageTitle} description={pageDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+
   <Breadcrumb
     items={[
       { name: "Inicio", href: "/" },
@@ -27,30 +250,31 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
           data-hero-step
           class="inline-block text-sm font-semibold tracking-widest uppercase text-purple-200 border border-purple-400 px-4 py-1 rounded-full"
         >
-          Posicionamiento Orgánico
+          Consultor SEO en Cuenca
         </span>
         <h1 data-hero-step class="text-4xl md:text-5xl font-bold leading-tight">
-          Servicio de <span class="text-yellow-300">Posicionamiento SEO</span> efectivo
+          Servicio de <span class="text-yellow-300">Posicionamiento SEO</span> en Ecuador
         </h1>
         <p data-hero-step class="text-lg text-purple-100 leading-relaxed">
-          El <strong>posicionamiento SEO</strong> es la estrategia digital más rentable
-          a largo plazo: te ayudamos a que te encuentren <strong
-            class="text-white">antes que a la competencia</strong
-          >. Si buscas <strong class="text-white">servicios SEO</strong> de un experto,
-          estás en el lugar indicado.
+          Soy Sebastián Armijos, desarrollador web y especialista SEO en
+          <strong class="text-white">Cuenca</strong>. Ayudo a
+          <strong class="text-white">pequeñas y medianas empresas</strong>, negocios
+          locales de <strong class="text-white">todo Ecuador</strong> y empresas que
+          atienden al mercado hispano en EE. UU. a aparecer en Google y en las
+          respuestas de IA cuando sus clientes buscan lo que venden.
         </p>
         <div data-hero-step class="flex flex-wrap gap-4 pt-2">
           <a
             href="/contacto"
             class="inline-block py-3 px-8 bg-yellow-400 hover:bg-yellow-300 text-purple-900 font-bold rounded-full transition-colors duration-300"
           >
-            ¡Mejora tu visibilidad hoy!
+            Pide tu propuesta SEO
           </a>
           <a
-            href="#servicios"
+            href="#proceso"
             class="inline-block py-3 px-8 border border-white text-white hover:bg-white hover:text-purple-800 font-semibold rounded-full transition-colors duration-300"
           >
-            Ver servicios SEO
+            Ver cómo trabajo
           </a>
         </div>
       </div>
@@ -60,12 +284,13 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
           alt="Imagen de Optimizacion SEO"
           class="w-full h-[300px] md:h-[420px] object-cover rounded-2xl shadow-2xl"
           title="Imagen de Optimizacion SEO"
-          loading="lazy"
+          loading="eager"
+          fetchpriority="high"
         />
         <div
           class="absolute -bottom-4 -left-4 bg-yellow-400 text-purple-900 font-bold text-sm px-5 py-3 rounded-xl shadow-lg"
         >
-          <i class="fa-solid fa-ranking-star mr-2"></i> Posición #1 en Google
+          <i class="fa-solid fa-location-dot mr-2"></i> SEO local en Cuenca y Ecuador
         </div>
       </div>
     </div>
@@ -80,20 +305,15 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
     </div>
   </section>
 
-  <main class="container mx-auto px-4 py-16 space-y-24">
-    <!-- STATS STRIP -->
+  <div class="container mx-auto px-4 py-16 space-y-24">
+    <!-- LO QUE INCLUYE (afirmaciones verificables) -->
     <section data-animate-group="up" data-animate-stagger="0.08" class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
       {
-        [
-          { num: "+200%", label: "Tráfico orgánico" },
-          { num: "1ra", label: "Página de Google" },
-          { num: "100%", label: "Resultados medibles" },
-          { num: "∞", label: "ROI a largo plazo" },
-        ].map((stat) => (
+        highlights.map((item) => (
           <div data-animate-item class="bg-gray-100 dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-            <p class="text-4xl font-extrabold text-purple-700">{stat.num}</p>
-            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">
-              {stat.label}
+            <i class={`fa-solid ${item.icon} text-3xl text-purple-700 dark:text-purple-400`} />
+            <p class="text-sm font-semibold text-gray-700 dark:text-gray-200 mt-3">
+              {item.label}
             </p>
           </div>
         ))
@@ -154,6 +374,124 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
       </div>
     </section>
 
+    <!-- PROCESO -->
+    <section id="proceso">
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Cómo trabajo tu posicionamiento SEO
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Un proceso en seis pasos, de la auditoría al reporte mensual. Sabes en
+          todo momento qué se está haciendo y por qué.
+        </p>
+      </div>
+      <div data-animate-group="up" data-animate-stagger="0.1" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {
+          processSteps.map((step, index) => (
+            <div data-animate-item class="relative p-6 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-gray-100 dark:border-gray-700">
+              <span class="text-6xl font-black text-purple-100 dark:text-purple-900/60 absolute top-3 right-4 leading-none select-none">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div class="relative z-10 w-14 h-14 flex items-center justify-center rounded-full bg-purple-100 dark:bg-purple-900/40 mb-4">
+                <i class={`fa-solid ${step.icon} text-xl text-purple-700 dark:text-purple-400`} />
+              </div>
+              <h3 class="relative z-10 text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+                {step.title}
+              </h3>
+              <p class="relative z-10 text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                {step.desc}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+      <p data-animate="up" class="text-center text-gray-600 dark:text-gray-400 mt-8 max-w-2xl mx-auto">
+        Si solo necesitas un diagnóstico puntual de tu sitio, revisa mi servicio de
+        <a href="/servicios/auditoria-tecnica" class="text-purple-600 dark:text-purple-400 font-semibold underline">auditoría técnica SEO</a>.
+      </p>
+    </section>
+
+    <!-- SEO LOCAL -->
+    <section class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-8 md:p-14">
+      <div data-animate="up" class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          SEO local en Cuenca y Ecuador
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Si tus clientes te buscan "cerca de mí" o con el nombre de su ciudad, el
+          SEO local es lo que hace que aparezcas en Google Maps y en los primeros
+          resultados de tu zona.
+        </p>
+      </div>
+      <div data-animate-group="up" data-animate-stagger="0.1" class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        {
+          localSeoItems.map((item) => (
+            <div data-animate-item class="flex items-start gap-4 bg-white dark:bg-gray-700 rounded-xl p-5 shadow-sm">
+              <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center shrink-0">
+                <i class={`fa-solid ${item.icon} text-purple-600`} />
+              </div>
+              <div>
+                <h3 class="font-bold text-gray-900 dark:text-gray-100 mb-1">{item.title}</h3>
+                <p class="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- SEO PARA IA -->
+    <section>
+      <div data-animate="up" class="text-center mb-12">
+        <span class="inline-block text-sm font-semibold tracking-widest uppercase text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-700 px-4 py-1 rounded-full mb-4">
+          Diferencial
+        </span>
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          SEO para buscadores de IA
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Cada vez más personas preguntan a ChatGPT, Gemini o leen los AI Overviews
+          de Google antes de hacer clic. Optimizo tu sitio para que también te
+          mencionen ahí.
+        </p>
+      </div>
+      <div data-animate-group="up" data-animate-stagger="0.1" class="grid md:grid-cols-3 gap-8">
+        {
+          aiSeoItems.map((item) => (
+            <div data-animate-item class="relative group border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-8 shadow hover:shadow-xl transition-all duration-300">
+              <h3 class="text-xl font-bold text-purple-700 mb-2">{item.title}</h3>
+              <p class="text-gray-600 dark:text-gray-400">{item.desc}</p>
+              <div class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full bg-gradient-to-r from-purple-600 to-yellow-400 rounded-b-2xl transition-all duration-500" />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- PARA QUIÉN ES -->
+    <section>
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          ¿Para quién es este servicio?
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Trabajo con negocios que ya tienen un producto o servicio que funciona y
+          quieren que más clientes los encuentren en Google.
+        </p>
+      </div>
+      <div data-animate-group="up" data-animate-stagger="0.1" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          audiences.map((item) => (
+            <div data-animate-item class="bg-gray-100 dark:bg-gray-800 rounded-2xl p-6 shadow-sm">
+              <i class={`fa-solid ${item.icon} text-2xl text-purple-600 mb-3`} />
+              <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-2">{item.title}</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
     <!-- QUÉ CONSEGUIRÁS -->
     <section class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-10 md:p-14">
       <div data-animate="up" class="text-center mb-10">
@@ -171,7 +509,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
         {
           [
             {
-              text: "Un <strong>aumento significativo en el tráfico orgánico</strong> y de calidad hacia tu sitio web.",
+              text: "Un <strong>aumento del tráfico orgánico</strong> y de calidad hacia tu sitio web.",
             },
             {
               text: "Mejora en tu <strong>posicionamiento en los resultados de búsqueda</strong> para palabras clave relevantes.",
@@ -197,6 +535,96 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
       </div>
     </section>
 
+    <!-- PLANES -->
+    <section id="planes">
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Planes de posicionamiento SEO: qué incluye cada uno
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Todos los planes empiezan con una auditoría y se ajustan a tu sector. Te
+          envío una propuesta con precio cerrado antes de empezar.
+        </p>
+      </div>
+      <!-- TODO Sebastián: añadir precios reales en `plans[].price` (frontmatter) -->
+      <div data-animate-group="up" data-animate-stagger="0.1" class="grid md:grid-cols-3 gap-8">
+        {
+          plans.map((plan) => (
+            <div data-animate-item class="flex flex-col border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-8 shadow hover:shadow-xl transition-all duration-300">
+              <h3 class="text-2xl font-bold text-purple-700 mb-1">{plan.name}</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">{plan.forWho}</p>
+              <p class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-6">
+                {plan.price ?? "Precio según propuesta"}
+              </p>
+              <ul class="space-y-3 mb-8 flex-1">
+                {plan.items.map((item) => (
+                  <li class="flex items-start gap-3 text-gray-700 dark:text-gray-300">
+                    <i class="fa-solid fa-check text-purple-600 mt-1" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="/contacto"
+                class="inline-block text-center py-3 px-6 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-full transition-colors duration-300"
+              >
+                Solicitar propuesta
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- CASO REAL -->
+    <!-- TODO Sebastián: añadir caso real con cifras en `caseStudy` (frontmatter). La sección se oculta mientras esté vacío. -->
+    {
+      caseStudy && (
+        <section class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-8 md:p-14">
+          <div data-animate="up" class="text-center mb-10">
+            <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+              Caso real: {caseStudy.client}
+            </h2>
+            <p class="text-gray-500 dark:text-gray-400 mt-3">
+              {caseStudy.sector} · {caseStudy.city}
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            {[
+              { title: "Punto de partida", text: caseStudy.challenge },
+              { title: "Qué hicimos", text: caseStudy.actions },
+              { title: "Resultados", text: caseStudy.results },
+            ].map((block) => (
+              <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-sm">
+                <h3 class="font-bold text-purple-700 mb-2">{block.title}</h3>
+                <p class="text-gray-700 dark:text-gray-300">{block.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- GUÍA -->
+    <section data-animate="up" class="max-w-3xl mx-auto text-center">
+      <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+        Si aún estás comparando opciones, lee la
+        <a
+          href="/blog/servicios-posicionamiento-seo-ecuador"
+          class="text-purple-600 dark:text-purple-400 font-semibold underline"
+          >guía para elegir una agencia SEO en Ecuador</a
+        >: qué evaluar, cuánto cuesta, cuánto tarda y qué errores evitar.
+      </p>
+    </section>
+  </div>
+
+  <FAQSection
+    faqs={seoFaqs}
+    title="Preguntas frecuentes sobre posicionamiento SEO"
+    description="Lo que más me preguntan antes de empezar un proyecto SEO."
+  />
+
+  <div class="container mx-auto px-4 pb-16">
     <!-- CTA -->
     <section
       data-animate="up"
@@ -207,21 +635,21 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
       >
       </div>
       <h2 class="text-3xl md:text-4xl font-bold mb-4 relative z-10">
-        ¿Listo para dominar los <span class="text-yellow-300"
+        ¿Listo para mejorar tus <span class="text-yellow-300"
           >resultados de búsqueda</span
         >?
       </h2>
       <p class="text-purple-200 text-lg mb-8 max-w-xl mx-auto relative z-10">
-        Con nuestro <strong>servicio de posicionamiento SEO</strong>, posiciona
-        tu negocio en la primera página de Google y atrae clientes potenciales
-        de forma continua y sin pagar por cada clic.
+        Con mi <strong>servicio de posicionamiento SEO</strong> trabajamos para que
+        tu negocio aparezca en Google cuando tus clientes te buscan, y atraigas
+        consultas de forma continua sin pagar por cada clic.
       </p>
       <a
         href="/contacto"
         class="relative z-10 inline-block py-4 px-10 bg-yellow-400 hover:bg-yellow-300 text-purple-900 font-bold rounded-full text-lg transition-colors duration-300 shadow-lg"
       >
-        ¡Mejora tu visibilidad hoy!
+        Pide tu propuesta SEO
       </a>
     </section>
-  </main>
+  </div>
 </Layout>

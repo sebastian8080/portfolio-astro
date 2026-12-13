@@ -8,6 +8,7 @@ const blogCollection = defineCollection({
     h1text: z.string().optional(),
     description: z.string(),
     pubDate: z.date(),
+    updatedDate: z.date().optional(),
     author: z.string().default('Sebastián Armijos'),
     image: z.object({
       url: z.string(),
