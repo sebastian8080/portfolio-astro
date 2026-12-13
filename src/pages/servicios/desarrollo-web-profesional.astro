@@ -52,7 +52,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
           loading="lazy"
         />
         <div class="absolute -bottom-4 -left-4 bg-yellow-400 text-purple-900 font-bold text-sm px-5 py-3 rounded-xl shadow-lg">
-          <i class="fa-solid fa-star mr-2"></i> Resultados garantizados
+          <i class="fa-solid fa-magnifying-glass-chart mr-2"></i> Optimizado para SEO desde el inicio
         </div>
       </div>
     </div>
@@ -68,14 +68,17 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 
     <!-- STATS STRIP -->
     <section data-animate-group="up" data-animate-stagger="0.08" class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      {/* Afirmaciones verificables, sin cifras inventadas.
+          TODO Sebastián: si quieres mostrar números reales (proyectos, años
+          de experiencia), reemplaza alguno de estos elementos. */}
       {[
-        { num: "+50", label: "Proyectos entregados" },
+        { num: "1 a 1", label: "Trato directo, sin intermediarios" },
         { num: "100%", label: "Diseño responsivo" },
-        { num: "A+", label: "Velocidad de carga" },
-        { num: "24/7", label: "Soporte continuo" },
+        { num: "A medida", label: "Código propio con Astro, Next.js y Laravel" },
+        { num: "Gratis", label: "Consulta inicial y cotización" },
       ].map((stat) => (
         <div data-animate-item class="bg-gray-100 dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-          <p class="text-4xl font-extrabold text-purple-700">{stat.num}</p>
+          <p class="text-3xl md:text-4xl font-extrabold text-purple-700">{stat.num}</p>
           <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{stat.label}</p>
         </div>
       ))}
