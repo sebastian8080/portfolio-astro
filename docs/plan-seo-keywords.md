@@ -31,7 +31,7 @@
 - **Datos de confianza:** se retiraron "+50 proyectos", "24/7", "A+" y "Resultados garantizados" de `/servicios/desarrollo-web-profesional`, y "Experto SEO" del schema de la home. Se reemplazaron por afirmaciones verificables.
 - **2.4 Precios:** queda en pausa hasta tener rangos confirmados.
 - **3.5:** no se crea como artículo nuevo. Se amplía `/blog/servicios-posicionamiento-seo-ecuador` o se enfoca solo en "agencia de diseño web", para no competir con los artículos existentes.
-- **Fase 0 (bases técnicas):** va antes de la Fase 1. Incluye centralizar los servicios en `src/config/services.ts`, crear componentes de servicio reutilizables, un helper de schema con `@id`, los props `noindex`/`ogImage` en el layout, corregir `llms.txt`, el `<main>` anidado, el LCP lazy, la imagen OG por defecto y `og:locale`, y un script de verificación del build.
+- [x] **Fase 0 (bases técnicas), completada en la rama `seo/plan-keywords`:** va antes de la Fase 1. Para verificar cada tarea: `npm run build && npm run check:seo`. Incluye centralizar los servicios en `src/config/services.ts`, crear componentes de servicio reutilizables, un helper de schema con `@id`, los props `noindex`/`ogImage` en el layout, corregir `llms.txt`, el `<main>` anidado, el LCP lazy, la imagen OG por defecto y `og:locale`, y un script de verificación del build.
 
 ---
 
