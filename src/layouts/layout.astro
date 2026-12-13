@@ -10,15 +10,19 @@ interface Props {
   type?: "website" | "article";
   author?: string;
   pubDate?: Date;
+  /** Excluye la página del índice de buscadores (p. ej. /gracias). */
+  noindex?: boolean;
 }
 
 const {
   title,
   description,
-  image = "/assets/default-og-image.jpg", // Imagen por defecto
+  // TODO Sebastián: diseñar una imagen OG propia de 1200x630 y usarla aquí.
+  image = "/assets/poster-home-banner.jpg",
   type = "website",
   author,
   pubDate,
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -98,7 +102,10 @@ const ogImage = new URL(image, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <meta name="robots" content="index, follow, snippet" />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}
+    />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
@@ -109,7 +116,7 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={title} />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content="es_EC" />
     <meta
       property="og:site_name"
       content="Sebastián Armijos | Desarrollador Web"

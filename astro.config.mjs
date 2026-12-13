@@ -11,7 +11,10 @@ export default defineConfig({
     "/servicios/optimizacion-seo": "/servicios/posicionamiento-seo",
   },
   integrations: [
-    sitemap(),
+    sitemap({
+      // Páginas de utilidad que no deben indexarse (llevan noindex).
+      filter: (page) => !/\/(gracias|404)\/?$/.test(new URL(page).pathname),
+    }),
   ],
   markdown: {
     shikiConfig: {
