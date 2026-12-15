@@ -47,6 +47,24 @@ export const services: Service[] = [
     },
   },
   {
+    slug: "desarrollo-aplicaciones-web",
+    nombre: "Aplicaciones Web",
+    descripcion:
+      "Desarrollo aplicaciones web y software a medida: sistemas de gestión, paneles y portales que ordenan tus procesos.",
+    highlights: [
+      "Laravel, Next.js, Astro y MySQL",
+      "Desarrollo por etapas con entregas parciales",
+      "Código y accesos a tu nombre",
+    ],
+    imagen: "/assets/desarrollo-aplicaciones-web.webp",
+    icono: "fas fa-gears",
+    color: "bg-orange-500",
+    guide: {
+      icon: "fa-solid fa-gears",
+      situation: "Necesito un sistema o una herramienta a medida para mi negocio",
+    },
+  },
+  {
     slug: "posicionamiento-seo",
     nombre: "Consultoría SEO",
     descripcion:

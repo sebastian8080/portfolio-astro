@@ -15,6 +15,7 @@ Desarrollador de Software en Cuenca, Azuay, Ecuador. Contratar a un desarrollado
 ## Servicios
 
 - [Desarrollo Web Profesional](https://sebasarmijos.dev/servicios/desarrollo-web-profesional): Diseño y desarrollo de sitios web a medida con Astro, Next.js y Laravel, enfocados en velocidad, experiencia de usuario y escalabilidad para negocios.
+- [Aplicaciones web y software a medida](https://sebasarmijos.dev/servicios/desarrollo-aplicaciones-web): Desarrollo de aplicaciones web a medida con Laravel, Next.js, Astro y MySQL: sistemas de gestión, paneles, portales de clientes e integraciones.
 - [Consultoría SEO](https://sebasarmijos.dev/servicios/posicionamiento-seo): Consultor SEO para negocios de Ecuador y negocios hispanos en EE. UU.: SEO técnico, local, de contenidos y para respuestas de IA.
 - [Auditoría Técnica SEO](https://sebasarmijos.dev/servicios/auditoria-tecnica): Diagnóstico y corrección de problemas técnicos (velocidad, indexación, datos estructurados, seguridad) que afectan el posicionamiento de un sitio web.
 

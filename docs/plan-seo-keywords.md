@@ -164,7 +164,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
   - Principal: **SEO local** (US 9.900 subiendo · EC 30). Secundarias: Google Business Profile, posicionamiento en Google Maps, reseñas, agencia SEO local.
   - Una sección para negocios en Cuenca y Ecuador y otra para negocios hispanos en EE.UU.
   - Schema `Service` + `FAQPage`. Añádelo al listado de `/servicios`.
-- [ ] **2.2 Servicio de desarrollo de aplicaciones web / software a medida** (sugerido: `/servicios/desarrollo-aplicaciones-web`)
+- [x] **2.2 Servicio de desarrollo de aplicaciones web / software a medida** (sugerido: `/servicios/desarrollo-aplicaciones-web`)
   - Principal: **desarrollo de aplicaciones web** (EC aplicaciones web 210; desarrollo de aplicaciones web +67%). Secundarias: software a medida, programación web, desarrollador full stack.
   - Menciona el stack real: Laravel, Next.js, Astro, MySQL. Añádelo a `/servicios` y enlázalo desde la home.
 - [ ] **2.3 Landing "Crear página web para tu negocio" para EE.UU.** (sugerido: `/pagina-web-para-negocios-hispanos-usa` o similar; propón el slug)

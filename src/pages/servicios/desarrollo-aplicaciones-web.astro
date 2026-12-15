@@ -1,0 +1,310 @@
+---
+import Layout from "../../layouts/layout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ServiceHero from "../../components/ServiceHero.astro";
+import ServiceCTA from "../../components/ServiceCTA.astro";
+import FAQSection from "../../components/FAQSection.astro";
+import { serviceSchema } from "../../lib/schema";
+
+// Keyword principal: "desarrollo de aplicaciones web".
+// Secundarias: aplicaciones web, software a medida, programación web,
+// desarrollador full stack.
+// TODO enlaces internos pendientes (mapa de enlaces del plan):
+// - Artículo 3.7 "Programación web" y 3.8 "¿Qué es un desarrollador full stack?".
+const pageTitle = "Desarrollo de Aplicaciones Web a Medida | Sebastián Armijos";
+const pageDescription =
+  "Desarrollo de aplicaciones web y software a medida con Laravel, Next.js y Astro: sistemas, paneles y portales para negocios de Ecuador y EE. UU.";
+
+const linkClass = "text-purple-600 dark:text-purple-400 underline";
+
+const comparison = [
+  {
+    icon: "fa-file-lines",
+    title: "Página web",
+    desc: "Muestra información: quién eres, qué ofreces y cómo contactarte. El visitante la lee y te escribe.",
+  },
+  {
+    icon: "fa-gears",
+    title: "Aplicación web",
+    desc: "Permite hacer cosas: registrar datos, reservar, consultar un estado, generar reportes o gestionar procesos. Los usuarios inician sesión y trabajan con ella.",
+  },
+];
+
+const appTypes = [
+  {
+    icon: "fa-table-list",
+    title: "Sistemas de gestión",
+    desc: "Inventario, ventas, clientes, pedidos o cualquier proceso interno que hoy llevas en hojas de cálculo.",
+  },
+  {
+    icon: "fa-chart-pie",
+    title: "Paneles y reportes",
+    desc: "Indicadores de tu negocio en un solo lugar, actualizados y accesibles desde cualquier dispositivo.",
+  },
+  {
+    icon: "fa-user-lock",
+    title: "Portales de clientes",
+    desc: "Un espacio privado donde tus clientes consultan su información, descargan documentos o siguen sus solicitudes.",
+  },
+  {
+    icon: "fa-calendar-check",
+    title: "Reservas y citas",
+    desc: "Agenda en línea con disponibilidad, confirmaciones y recordatorios, sin depender de llamadas o mensajes.",
+  },
+  {
+    icon: "fa-plug",
+    title: "Integraciones",
+    desc: "Conecto tu sistema con pasarelas de pago, correo, facturación u otras herramientas mediante APIs.",
+  },
+  {
+    icon: "fa-robot",
+    title: "Automatización",
+    desc: "Tareas repetitivas que se ejecutan solas: notificaciones, importación de datos o generación de documentos.",
+  },
+];
+
+const stack = [
+  {
+    icon: "fa-brands fa-laravel",
+    color: "text-red-500",
+    name: "Laravel",
+    desc: "Backend y lógica de negocio: usuarios y permisos, procesos, APIs e integraciones.",
+  },
+  {
+    icon: "fa-brands fa-react",
+    color: "text-gray-900 dark:text-gray-100",
+    name: "Next.js",
+    desc: "Interfaces interactivas y rápidas para paneles, portales y aplicaciones con mucha interacción.",
+  },
+  {
+    icon: "fa-solid fa-meteor",
+    color: "text-orange-500",
+    name: "Astro",
+    desc: "Sitios y secciones públicas muy rápidos y optimizados para SEO, que conviven con la aplicación.",
+  },
+  {
+    icon: "fa-solid fa-database",
+    color: "text-blue-500",
+    name: "MySQL",
+    desc: "Base de datos relacional para guardar tu información de forma ordenada y segura.",
+  },
+];
+
+const processSteps = [
+  {
+    icon: "fa-clipboard-list",
+    title: "Requisitos",
+    desc: "Entiendo cómo trabaja tu negocio hoy y definimos qué debe hacer la aplicación, quién la usará y qué es prioritario.",
+  },
+  {
+    icon: "fa-pen-ruler",
+    title: "Prototipo",
+    desc: "Diseño las pantallas principales para que valides el flujo antes de escribir código.",
+  },
+  {
+    icon: "fa-code",
+    title: "Desarrollo por etapas",
+    desc: "Construyo la aplicación en entregas parciales que puedes probar, en lugar de esperar meses a ver el resultado.",
+  },
+  {
+    icon: "fa-vial-circle-check",
+    title: "Pruebas",
+    desc: "Reviso que cada función haga lo que debe, en distintos navegadores y dispositivos, antes de publicarla.",
+  },
+  {
+    icon: "fa-rocket",
+    title: "Lanzamiento y soporte",
+    desc: "Publico la aplicación, te explico cómo usarla y te acompaño después del lanzamiento.",
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Qué diferencia hay entre una página web y una aplicación web?",
+    answer:
+      "Una <strong>página web</strong> muestra información; una <strong>aplicación web</strong> permite a los usuarios hacer tareas: registrar datos, reservar, consultar o gestionar procesos. Muchas empresas necesitan ambas: una web pública para atraer clientes y una aplicación para trabajar.",
+  },
+  {
+    question: "¿Cuánto cuesta el desarrollo de una aplicación web?",
+    answer:
+      "Depende de las funciones, la cantidad de tipos de usuario y las integraciones que necesites. Después de entender tu caso te envío una <strong>propuesta con alcance y precio definidos</strong>, dividida por etapas.",
+  },
+  {
+    question: "¿Cuánto tarda desarrollar una aplicación web?",
+    answer:
+      "Varía según el alcance. En la propuesta defino un <strong>plazo para cada etapa</strong>, de modo que puedas usar las primeras funciones antes de que el proyecto completo esté terminado.",
+  },
+  {
+    question: "¿El código y los accesos quedan a mi nombre?",
+    answer:
+      "Sí. Al terminar, <strong>el código fuente, la base de datos y todos los accesos</strong> (hosting, dominio y servicios conectados) quedan a tu nombre. No dependes de mí para seguir usando ni para modificar tu aplicación.",
+  },
+  {
+    question: "¿Qué ventaja tiene trabajar con un desarrollador full stack?",
+    answer:
+      "Un <strong>desarrollador full stack</strong> trabaja tanto la parte visible (frontend) como la lógica y la base de datos (backend). Para ti significa un único responsable del proyecto, decisiones más rápidas y menos problemas de coordinación entre equipos.",
+  },
+  {
+    question: "¿Ofreces mantenimiento después del lanzamiento?",
+    answer:
+      "Sí. Después de publicar la aplicación te acompaño para resolver dudas y hacer ajustes, y podemos acordar un mantenimiento continuo para actualizaciones, mejoras y nuevas funciones.",
+  },
+  {
+    question: "¿Trabajas con negocios en Estados Unidos?",
+    answer:
+      "Sí. Trabajo de forma remota con negocios de todo Ecuador y con <strong>negocios hispanos en Estados Unidos</strong>. Cotizo en dólares y coordinamos el proyecto por videollamada, correo o WhatsApp.",
+  },
+];
+
+const pageSchema = serviceSchema({
+  name: "Desarrollo de aplicaciones web",
+  serviceType: "Desarrollo de software a medida",
+  description: pageDescription,
+  path: Astro.url.pathname,
+});
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+
+  <Breadcrumb
+    items={[
+      { name: "Inicio", href: "/" },
+      { name: "Servicios", href: "/servicios" },
+      { name: "Aplicaciones Web" },
+    ]}
+  />
+
+  {/* TODO Sebastián: imagen temporal; reemplazar por una propia del servicio. */}
+  <ServiceHero
+    eyebrow="Software a medida"
+    image={{ src: "/assets/desarrollo-aplicaciones-web.webp", alt: "Desarrollo de aplicaciones web y software a medida" }}
+    badge={{ icon: "fa-code", text: "Laravel · Next.js · Astro" }}
+    primaryCta={{ href: "/contacto", label: "Cuéntame tu proyecto" }}
+    secondaryCta={{ href: "#proceso", label: "Ver cómo trabajo" }}
+  >
+    <Fragment slot="title">Desarrollo de <span class="text-yellow-300">Aplicaciones Web</span> a medida para tu negocio</Fragment>
+    Soy Sebastián Armijos y hago <strong>desarrollo de aplicaciones web</strong> y <strong>software a medida</strong>: sistemas, paneles y portales que ordenan tus procesos y ahorran horas de trabajo, para negocios de Ecuador y negocios hispanos en EE. UU.
+  </ServiceHero>
+
+  <div class="container mx-auto px-4 py-16 space-y-24">
+    <!-- QUÉ ES -->
+    <section>
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          ¿Qué es una aplicación web y cuándo la necesitas?
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Las <strong>aplicaciones web</strong> funcionan desde el navegador, sin instalar nada, en computadora, tablet o celular. Te conviene una cuando tu negocio necesita que las personas hagan algo, no solo leer.
+        </p>
+      </div>
+
+      <div data-animate-group="up" class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        {
+          comparison.map((item) => (
+            <div data-animate-item class="border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-8 shadow">
+              <div class="w-14 h-14 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center mb-5">
+                <i class={`fa-solid ${item.icon} text-2xl text-purple-600`} />
+              </div>
+              <h3 class="text-xl font-bold text-purple-700 mb-2">{item.title}</h3>
+              <p class="text-gray-600 dark:text-gray-400">{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p data-animate="up" class="text-center text-gray-600 dark:text-gray-400 mt-8 max-w-2xl mx-auto">
+        Si lo que necesitas es una web para presentar tu negocio, revisa mi servicio de <a href="/servicios/desarrollo-web-profesional" class={linkClass}>diseño de páginas web</a>.
+      </p>
+    </section>
+
+    <!-- TIPOS DE APLICACIÓN -->
+    <section>
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Software a medida para tu negocio
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">
+          Algunos ejemplos de lo que puedo construir según cómo trabaja tu empresa.
+        </p>
+      </div>
+
+      <div data-animate-group="up" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          appTypes.map((type) => (
+            <div data-animate-item class="border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow hover:shadow-lg transition-shadow duration-300">
+              <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center mb-4">
+                <i class={`fa-solid ${type.icon} text-xl text-purple-600`} />
+              </div>
+              <h3 class="text-lg font-bold text-purple-700 mb-2">{type.title}</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{type.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section>
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Programación web con tecnologías probadas
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Como <strong>desarrollador full stack</strong>, me encargo del frontend, el backend y la base de datos. Elijo cada tecnología según lo que tu proyecto necesita.
+        </p>
+      </div>
+
+      <div data-animate-group="up" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          stack.map((tech) => (
+            <div data-animate-item class="bg-gray-100 dark:bg-gray-800 rounded-2xl p-6 shadow-sm text-center">
+              <i class={`${tech.icon} ${tech.color} text-4xl`} />
+              <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mt-3 mb-2">{tech.name}</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{tech.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section id="proceso">
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Cómo desarrollo tu aplicación web
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Un proceso por etapas para que veas avances reales desde el principio y puedas ajustar el rumbo a tiempo.
+        </p>
+      </div>
+
+      <ol data-animate-group="up" data-animate-stagger="0.08" class="grid md:grid-cols-2 lg:grid-cols-5 gap-6 list-none p-0">
+        {
+          processSteps.map((step, index) => (
+            <li data-animate-item class="relative border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow">
+              <span class="absolute -top-3 -left-3 w-9 h-9 bg-purple-700 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">
+                {index + 1}
+              </span>
+              <i class={`fa-solid ${step.icon} block text-2xl text-purple-600 mb-3`} />
+              <h3 class="text-lg font-bold text-purple-700 mb-2">{step.title}</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{step.desc}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+
+  <FAQSection
+    faqs={faqs}
+    title="Preguntas frecuentes sobre aplicaciones web"
+    description="Lo que más me preguntan antes de empezar un proyecto de software a medida."
+  />
+
+  <div class="container mx-auto px-4 pb-16">
+    <ServiceCTA ctaLabel="Cuéntame tu proyecto">
+      <Fragment slot="title">¿Tienes un proceso que <span class="text-yellow-300">podría funcionar mejor</span>?</Fragment>
+      Cuéntame cómo trabajas hoy y te propongo una <strong>aplicación web a medida</strong> que lo simplifique, con el código y los accesos a tu nombre.
+    </ServiceCTA>
+  </div>
+</Layout>
