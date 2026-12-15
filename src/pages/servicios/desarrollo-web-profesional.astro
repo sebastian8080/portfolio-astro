@@ -3,29 +3,103 @@ import Layout from "../../layouts/layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import ServiceHero from "../../components/ServiceHero.astro";
 import ServiceCTA from "../../components/ServiceCTA.astro";
+import FAQSection from "../../components/FAQSection.astro";
+import { serviceSchema } from "../../lib/schema";
+
+// Keyword principal: "diseño de páginas web".
+// Secundarias: diseño de sitios web, páginas web profesionales, diseño web
+// profesional, desarrollo de páginas web, creación de páginas web.
+const pageTitle = "Diseño de Páginas Web Profesionales | Sebastián Armijos";
+const pageDescription =
+  "Diseño de páginas web a medida: rápidas, responsivas y optimizadas para SEO. Desarrollador web en Cuenca para negocios de Ecuador y EE. UU.";
+
+const linkClass = "text-purple-600 dark:text-purple-400 underline";
+
+const siteTypes = [
+  {
+    icon: "fa-building",
+    title: "Página web corporativa",
+    desc: "Presenta tu empresa, tus servicios y tus datos de contacto con una imagen profesional que genere confianza.",
+  },
+  {
+    icon: "fa-bullseye",
+    title: "Landing page",
+    desc: "Una página enfocada en un solo objetivo: que el visitante te escriba, se registre o compre.",
+  },
+  {
+    icon: "fa-newspaper",
+    title: "Sitio con blog",
+    desc: "Para atraer visitas desde Google con contenido útil sobre tu sector y convertirlas en clientes.",
+  },
+  {
+    icon: "fa-gears",
+    title: "Aplicación o software a medida",
+    // TODO: enlazar a /servicios/desarrollo-aplicaciones-web cuando exista (tarea 2.2).
+    desc: "Cuando necesitas algo más que una web informativa: sistemas internos, paneles o herramientas con Laravel o Next.js.",
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Qué incluye tu servicio de diseño de páginas web?",
+    answer:
+      "Incluye la planificación del sitio, el <strong>diseño de la interfaz</strong>, la programación a medida, el diseño responsivo, la optimización de velocidad y la base de <strong>SEO técnico</strong> (títulos, metadatos, datos estructurados y sitemap). Al final publico el sitio y te acompaño después del lanzamiento.",
+  },
+  {
+    question: "¿Cuánto cuesta una página web profesional?",
+    answer:
+      `Depende del tipo de sitio, la cantidad de páginas y las funciones que necesites. Antes de empezar te envío una <strong>cotización cerrada y sin costos ocultos</strong>. Si quieres una referencia de precios del mercado, revisa mi guía sobre <a href="/blog/cuanto-cuesta-una-pagina-web-en-cuenca" class="${linkClass}">cuánto cuesta una página web</a>.`,
+  },
+  {
+    question: "¿Cuánto tarda la creación de una página web?",
+    answer:
+      `Un sitio a medida suele tomar entre <strong>2 y 6 semanas</strong>, según su complejidad y lo rápido que tengamos los textos e imágenes. Te lo explico en detalle en <a href="/blog/cuanto-tiempo-tarda-hacer-pagina-web" class="${linkClass}">cuánto tiempo tarda hacer una página web</a>.`,
+  },
+  {
+    question: "¿Qué diferencia hay entre un diseño web profesional y una plantilla?",
+    answer:
+      "Una plantilla es un diseño genérico que comparten miles de sitios y que suele cargar código que no usas. Un <strong>diseño web profesional</strong> a medida se construye para tu negocio: tu estructura, tu marca y tus objetivos, con un código más liviano y rápido.",
+  },
+  {
+    question: "¿La página queda optimizada para aparecer en Google?",
+    answer:
+      `Sí. Todo <strong>desarrollo de páginas web</strong> que hago incluye la base técnica para que Google pueda rastrear e indexar tu sitio. Si además quieres trabajar tu posicionamiento de forma continua, puedes sumar mi servicio de <a href="/servicios/posicionamiento-seo" class="${linkClass}">consultoría SEO</a>.`,
+  },
+  {
+    question: "¿Haces diseño de sitios web para negocios en Estados Unidos?",
+    answer:
+      "Sí. Trabajo de forma remota con negocios de todo Ecuador y con <strong>negocios hispanos en Estados Unidos</strong>. Cotizo en dólares y coordinamos todo por videollamada, correo o WhatsApp.",
+  },
+];
+
+const pageSchema = serviceSchema({
+  name: "Diseño de páginas web",
+  serviceType: "Diseño y desarrollo web",
+  description: pageDescription,
+  path: Astro.url.pathname,
+});
 ---
 
-<Layout
-  title="Diseño de Páginas Web en Ecuador | Sitios Optimizados"
-  description="Desarrollo web en Cuenca. Creamos páginas rápidas, profesionales y optimizadas para SEO que impulsan los resultados de tu negocio"
->
+<Layout title={pageTitle} description={pageDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+
   <Breadcrumb
     items={[
       { name: "Inicio", href: "/" },
       { name: "Servicios", href: "/servicios" },
-      { name: "Desarrollo Web Profesional" },
+      { name: "Diseño de Páginas Web" },
     ]}
   />
 
   <ServiceHero
-    eyebrow="Desarrollo Web Profesional"
+    eyebrow="Diseño web profesional"
     image={{ src: "/assets/desarrollo-web-profesional.webp", alt: "Diseño y desarrollo de páginas web a medida" }}
     badge={{ icon: "fa-magnifying-glass-chart", text: "Optimizado para SEO desde el inicio" }}
     primaryCta={{ href: "/contacto", label: "¡Hablemos de tu proyecto!" }}
-    secondaryCta={{ href: "#proceso", label: "Ver cómo trabajamos" }}
+    secondaryCta={{ href: "#proceso", label: "Ver cómo trabajo" }}
   >
-    <Fragment slot="title">Desarrollo de <span class="text-yellow-300">Páginas Web</span> que impulsan tu negocio</Fragment>
-    Ofrecemos <strong>desarrollo web en Cuenca</strong> para impulsar tu negocio. Como <strong>creador de páginas web</strong>, creamos activos digitales que generan clientes y ventas. Nuestro proceso ágil combina <strong>diseño y desarrollo web</strong> para destacar tu marca desde el primer día.
+    <Fragment slot="title">Diseño de <span class="text-yellow-300">Páginas Web</span> que impulsan tu negocio</Fragment>
+    Soy Sebastián Armijos y me dedico al <strong>diseño de páginas web</strong> a medida desde Cuenca. Creo sitios rápidos, fáciles de usar y optimizados para Google, que convierten visitas en clientes, para negocios de <strong>Ecuador</strong> y negocios hispanos en <strong>EE. UU.</strong>
   </ServiceHero>
 
   <div class="container mx-auto px-4 py-16 space-y-24">
@@ -52,10 +126,10 @@ import ServiceCTA from "../../components/ServiceCTA.astro";
     <section>
       <div data-animate="up" class="text-center mb-12">
         <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
-          Beneficios de un Sitio Web a Medida
+          Diseño de sitios web a medida, no plantillas
         </h2>
         <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">
-          Cada proyecto es único. Diseñamos y construimos pensando en tus objetivos, tu audiencia y tu crecimiento.
+          Cada proyecto es único. Diseño y construyo pensando en tus objetivos, tu audiencia y tu crecimiento.
         </p>
       </div>
 
@@ -88,10 +162,36 @@ import ServiceCTA from "../../components/ServiceCTA.astro";
           </div>
           <h3 class="text-xl font-bold text-purple-700 mb-2">Asesoría Estratégica</h3>
           <p class="text-gray-600 dark:text-gray-400">
-            Te acompañamos en cada etapa, desde la conceptualización hasta la puesta en marcha, para asegurar que el sitio cumpla tus objetivos.
+            Te acompaño en cada etapa, desde la conceptualización hasta la puesta en marcha, para asegurar que el sitio cumpla tus objetivos.
           </p>
           <div class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full bg-gradient-to-r from-purple-600 to-yellow-400 rounded-b-2xl transition-all duration-500"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- TIPOS DE SITIO -->
+    <section>
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Desarrollo de páginas web para cada tipo de negocio
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">
+          Antes de diseñar, definimos qué tipo de sitio necesitas según lo que quieres lograr.
+        </p>
+      </div>
+
+      <div data-animate-group="up" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          siteTypes.map((type) => (
+            <div data-animate-item class="border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow hover:shadow-lg transition-shadow duration-300">
+              <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center mb-4">
+                <i class={`fa-solid ${type.icon} text-xl text-purple-600`} />
+              </div>
+              <h3 class="text-lg font-bold text-purple-700 mb-2">{type.title}</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{type.desc}</p>
+            </div>
+          ))
+        }
       </div>
     </section>
 
@@ -99,7 +199,7 @@ import ServiceCTA from "../../components/ServiceCTA.astro";
     <section id="proceso">
       <div data-animate="up" class="text-center mb-12">
         <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
-          Nuestro Proceso de Desarrollo
+          Mi proceso de creación de páginas web
         </h2>
         <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">
           Un flujo de trabajo claro y estructurado de <strong class="text-purple-700 dark:text-purple-400">programación web</strong> para que siempre sepas en qué etapa está tu proyecto.
@@ -116,28 +216,28 @@ import ServiceCTA from "../../components/ServiceCTA.astro";
               num: "01",
               icon: "fa-list-check",
               title: "Planificación y Estrategia",
-              desc: "Definimos tus objetivos, público objetivo y la estructura del sitio para garantizar una base sólida.",
+              desc: "Definimos juntos tus objetivos, tu público y la estructura del sitio para tener una base sólida.",
               side: "left",
             },
             {
               num: "02",
               icon: "fa-palette",
               title: "Diseño y Prototipado",
-              desc: "Diseñamos la interfaz (UI) y la experiencia de usuario (UX) para crear un flujo de navegación intuitivo y atractivo.",
+              desc: "Diseño la interfaz (UI) y la experiencia de usuario (UX) para crear una navegación intuitiva y atractiva.",
               side: "right",
             },
             {
               num: "03",
               icon: "fa-laptop-code",
               title: "Desarrollo y Optimización",
-              desc: "Convertimos el diseño en código funcional, optimizando cada línea para el rendimiento y el SEO.",
+              desc: "Convierto el diseño en código propio, optimizado para la velocidad y el SEO.",
               side: "left",
             },
             {
               num: "04",
               icon: "fa-bullhorn",
               title: "Lanzamiento y Mantenimiento",
-              desc: "Publicamos el sitio y te ofrecemos soporte continuo para asegurar su correcto funcionamiento.",
+              desc: "Publico el sitio y te doy soporte después del lanzamiento para que todo funcione correctamente.",
               side: "right",
             },
           ].map((step) => (
@@ -167,10 +267,33 @@ import ServiceCTA from "../../components/ServiceCTA.astro";
       </div>
     </section>
 
+    <!-- PRECIO Y PLAZOS -->
+    <section data-animate="up" class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: #6a1a7b;">
+        ¿Cuánto cuesta el diseño de una página web?
+      </h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+        El precio depende del tipo de sitio, la cantidad de páginas y las
+        funciones que necesites. Antes de empezar te envío una cotización
+        cerrada. Si quieres comparar, escribí una guía sobre
+        <a href="/blog/cuanto-cuesta-una-pagina-web-en-cuenca" class={linkClass}>cuánto cuesta una página web</a>
+        y otra sobre
+        <a href="/blog/cuanto-tiempo-tarda-hacer-pagina-web" class={linkClass}>cuánto tiempo tarda hacerla</a>.
+        {/* TODO: enlazar a /precios cuando exista (tarea 2.4). */}
+      </p>
+    </section>
+  </div>
+
+  <FAQSection
+    faqs={faqs}
+    title="Preguntas frecuentes sobre diseño de páginas web"
+    description="Lo que más me preguntan antes de empezar un proyecto web."
+  />
+
+  <div class="container mx-auto px-4 pb-16">
     <ServiceCTA ctaLabel="¡Hablemos de tu próximo proyecto web!">
       <Fragment slot="title">¿Listo para tener la <span class="text-yellow-300">página web</span> que tu negocio merece?</Fragment>
-      Somos el <strong>creador de páginas web en Ecuador</strong> que convierte tu visión en un sitio real, funcional y optimizado para crecer.
+      Te ayudo a convertir tu idea en un <strong>sitio web profesional</strong>, funcional y optimizado para crecer.
     </ServiceCTA>
-
   </div>
 </Layout>
