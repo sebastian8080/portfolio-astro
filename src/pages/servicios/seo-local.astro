@@ -16,6 +16,13 @@ const pageDescription =
 
 const linkClass = "text-purple-600 dark:text-purple-400 underline";
 
+// Factores con los que Google ordena los resultados locales.
+const rankingFactors = [
+  { icon: "fa-bullseye", title: "Relevancia", desc: "Qué tan bien coincide tu ficha con lo que se busca." },
+  { icon: "fa-location-dot", title: "Distancia", desc: "Qué tan cerca estás de quien hace la búsqueda." },
+  { icon: "fa-star", title: "Prominencia", desc: "Qué tan conocido y bien valorado es tu negocio." },
+];
+
 const includes = [
   {
     icon: "fa-store",
@@ -75,12 +82,6 @@ const reviewSteps = [
     title: "Seguimiento mensual",
     desc: "En el reporte ves cuántas reseñas nuevas llegaron y cómo evoluciona tu calificación promedio.",
   },
-];
-
-const reviewDonts = [
-  "Comprar reseñas o pedírselas a empleados y familiares.",
-  "Ofrecer descuentos, regalos o cualquier beneficio a cambio de una reseña.",
-  "Pedir reseñas solo a los clientes contentos y filtrar a los demás.",
 ];
 
 const processSteps = [
@@ -158,18 +159,33 @@ const pageSchema = serviceSchema({
     secondaryCta={{ href: "#incluye", label: "Ver qué incluye" }}
   >
     <Fragment slot="title"><span class="text-yellow-300">SEO Local</span> para que tus clientes te encuentren en Google Maps</Fragment>
-    Soy Sebastián Armijos y con mi servicio de <strong>SEO local</strong> optimizo tu ficha de Google Business Profile, tus reseñas y tu web para que aparezcas cuando buscan lo que ofreces en tu ciudad, en <strong>Ecuador</strong> o en <strong>EE. UU.</strong>
+    Posiciono tu negocio en Google Maps con <strong>SEO local</strong>: optimizo tu ficha de Google Business Profile, tus reseñas y tu web para que te elijan cuando buscan lo que ofreces cerca. Para negocios de Ecuador y negocios hispanos en EE. UU.
   </ServiceHero>
 
   <div class="container mx-auto px-4 py-16 space-y-24">
     <!-- QUÉ ES -->
-    <section data-animate="up" class="max-w-3xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: #6a1a7b;">
-        ¿Qué es el SEO local?
-      </h2>
-      <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-        Cuando alguien busca "restaurante cerca de mí" o "abogado en Guayaquil", Google muestra un mapa con tres negocios antes que cualquier otro resultado. El <strong>posicionamiento en Google Maps</strong> decide quién aparece ahí, y depende de tres factores: qué tan relevante es tu ficha para la búsqueda, qué tan cerca estás de quien busca y qué tan conocido y bien valorado es tu negocio.
-      </p>
+    <section class="max-w-4xl mx-auto text-center">
+      <div data-animate="up">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: #6a1a7b;">
+          ¿Qué es el SEO local?
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto">
+          Es el <strong>posicionamiento en Google Maps</strong> y en las búsquedas con ubicación, como "abogado en Guayaquil" o "restaurante cerca de mí". En ellas, Google muestra primero un mapa con tres negocios, elegidos según tres factores:
+        </p>
+      </div>
+      <div data-animate-group="up" class="grid sm:grid-cols-3 gap-4 mt-8 text-left">
+        {
+          rankingFactors.map((factor) => (
+            <div data-animate-item class="flex items-start gap-3 bg-gray-100 dark:bg-gray-800 rounded-xl p-5">
+              <i class={`fa-solid ${factor.icon} text-xl text-purple-600 mt-1`} aria-hidden="true" />
+              <div>
+                <h3 class="font-bold text-gray-900 dark:text-gray-100">{factor.title}</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">{factor.desc}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
     </section>
 
     <!-- QUÉ INCLUYE -->
@@ -251,26 +267,6 @@ const pageSchema = serviceSchema({
           ))
         }
       </ol>
-
-      <div data-animate="up" class="mt-10 max-w-3xl mx-auto bg-white dark:bg-gray-700 border-l-4 border-red-500 rounded-xl p-6">
-        <h3 class="font-bold text-gray-900 dark:text-gray-100 mb-3">
-          <i class="fa-solid fa-triangle-exclamation text-red-500 mr-2" aria-hidden="true"></i>
-          Lo que nunca hago (va contra las políticas de Google)
-        </h3>
-        <ul class="space-y-2 text-gray-700 dark:text-gray-300 text-sm">
-          {
-            reviewDonts.map((item) => (
-              <li class="flex gap-2">
-                <i class="fa-solid fa-xmark text-red-500 mt-1" aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="text-gray-600 dark:text-gray-400 text-sm mt-4">
-          Estas prácticas pueden hacer que Google elimine tus reseñas o suspenda tu ficha. Un ritmo constante de reseñas reales vale mucho más.
-        </p>
-      </div>
     </section>
 
     <!-- PROCESO -->
