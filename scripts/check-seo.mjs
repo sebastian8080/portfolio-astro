@@ -5,6 +5,9 @@
 // Errores (salida con código 1): falta title o meta description, número de
 // H1 distinto de 1, falta canonical o JSON-LD inválido.
 // Avisos: title > 60 caracteres o description > 155.
+// También es error una palabra pegada a un enlace o negrita ("de<a>…",
+// "</strong>y"): pasa cuando el salto de línea del código se pierde al
+// compilar. Se corrige con {" "} en el .astro.
 
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -83,6 +86,22 @@ for (const file of htmlFiles(root).sort()) {
       error("JSON-LD inválido");
     }
   }
+
+  // Palabras pegadas a etiquetas en línea (solo en el texto visible).
+  const visible = html.replace(
+    /<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/gi,
+    "",
+  );
+  const letter = "A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9";
+  const gluedBefore = new RegExp(
+    `[${letter}:)]<(a|strong|em|b)\\b[^>]*>([^<]{0,30})`,
+    "g",
+  );
+  const gluedAfter = new RegExp(`</(a|strong|em|b)>([${letter}¿(][^<]{0,20})`, "g");
+  for (const m of visible.matchAll(gluedBefore))
+    error(`texto pegado antes de <${m[1]}>: "…${visible.slice(m.index - 12, m.index + 1)}|${m[2]}"`);
+  for (const m of visible.matchAll(gluedAfter))
+    error(`texto pegado después de </${m[1]}>: "${m[2]}"`);
 
   if (issues.length) console.log(`${page}\n${issues.join("\n")}`);
 }
