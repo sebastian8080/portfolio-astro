@@ -149,7 +149,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
   - Principal: **diseño de páginas web** (EC 320 subiendo · US 320).
   - Añade H2 y FAQs con: diseño de sitios web, páginas web profesionales, diseño web profesional, desarrollo de páginas web, creación de páginas web.
   - Enlaza a `/blog/cuanto-cuesta-una-pagina-web-en-cuenca` y a la futura página de precios.
-- [ ] **1.3 `/servicios/posicionamiento-seo` → enfoque "Consultor SEO"**
+- [x] **1.3 `/servicios/posicionamiento-seo` → enfoque "Consultor SEO"**
   - Principal: **consultor SEO** (US 170 · EC 20 subiendo). Secundarias: consultoría SEO, especialista en SEO, experto SEO, posicionamiento SEO, posicionamiento web.
   - Nuevo title y H1 orientados a "Consultor SEO", válidos para Ecuador y EE.UU. (no limitar a Ecuador). **No cambies el slug.**
   - FAQs: qué hace un consultor SEO, diferencia con una agencia SEO y cuánto tarda en verse resultados.

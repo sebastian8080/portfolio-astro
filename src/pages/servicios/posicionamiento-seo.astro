@@ -6,9 +6,14 @@ import ServiceCTA from "../../components/ServiceCTA.astro";
 import FAQSection from "../../components/FAQSection.astro";
 import { serviceSchema } from "../../lib/schema";
 
-const pageTitle = "Posicionamiento SEO en Ecuador y Cuenca | Sebastián Armijos";
+// Keyword principal: "consultor SEO". Secundarias: consultoría SEO,
+// especialista en SEO, experto SEO, posicionamiento SEO, posicionamiento web.
+const pageTitle = "Consultor SEO en Ecuador y EE. UU. | Sebastián Armijos";
+// TODO enlaces internos pendientes (mapa de enlaces del plan):
+// - Sección "SEO local" -> /servicios/seo-local (tarea 2.1).
+// - Artículos 3.1 (SEO en marketing digital) y 3.2 (SEO vs SEM).
 const pageDescription =
-  "Servicio de posicionamiento SEO en Ecuador: SEO técnico, local y de contenidos para que tu negocio aparezca en Google y en las respuestas de IA. Consultor en Cuenca.";
+  "Consultor SEO para negocios de Ecuador y EE. UU.: consultoría SEO técnica, local y de contenidos para aparecer en Google y en las respuestas de IA.";
 
 // Afirmaciones verificables (sin cifras inventadas).
 // TODO Sebastián: si quieres mostrar números (proyectos, años de experiencia,
@@ -165,9 +170,19 @@ const caseStudy = null as null | {
 
 const seoFaqs = [
   {
-    question: "¿Cuánto cuesta el posicionamiento SEO en Ecuador?",
+    question: "¿Qué hace un consultor SEO?",
     answer:
-      "Depende de la competencia de tu sector, el tamaño de tu sitio y cuántas ciudades quieres cubrir. Normalmente se trabaja con un <strong>plan mensual</strong> con alcance definido. Antes de empezar reviso tu sitio y te envío una <strong>propuesta con precio cerrado</strong>, sin compromisos.",
+      "Un <strong>consultor SEO</strong> analiza tu sitio, tu competencia y las búsquedas de tus clientes, y define y ejecuta las mejoras para que aparezcas más arriba en Google: <strong>SEO técnico</strong>, optimización de contenidos, SEO local y autoridad. En mi caso, como también soy desarrollador web, puedo aplicar yo mismo los cambios técnicos en tu sitio.",
+  },
+  {
+    question: "¿Qué diferencia hay entre un consultor SEO y una agencia SEO?",
+    answer:
+      "Con una <strong>agencia SEO</strong> sueles tratar con un ejecutivo de cuenta y el trabajo se reparte entre varias personas. Con un <strong>especialista en SEO</strong> independiente hablas directamente con quien hace el trabajo, las decisiones son más rápidas y el costo suele ser menor. Una agencia puede convenir si necesitas, además, campañas de pago, diseño gráfico y redes sociales a gran escala.",
+  },
+  {
+    question: "¿Cuánto cuesta una consultoría SEO?",
+    answer:
+      "Depende de la competencia de tu sector, el tamaño de tu sitio y cuántas ciudades o países quieres cubrir. Normalmente se trabaja con un <strong>plan mensual</strong> con alcance definido. Antes de empezar reviso tu sitio y te envío una <strong>propuesta con precio cerrado</strong>, sin compromisos.",
   },
   {
     question: "¿Cuánto tarda el SEO en dar resultados?",
@@ -197,8 +212,8 @@ const seoFaqs = [
 ];
 
 const pageSchema = serviceSchema({
-  name: "Posicionamiento SEO en Ecuador",
-  serviceType: "Posicionamiento SEO",
+  name: "Consultoría SEO",
+  serviceType: "Consultoría y posicionamiento SEO",
   description: pageDescription,
   path: Astro.url.pathname,
 });
@@ -211,19 +226,19 @@ const pageSchema = serviceSchema({
     items={[
       { name: "Inicio", href: "/" },
       { name: "Servicios", href: "/servicios" },
-      { name: "Posicionamiento SEO" },
+      { name: "Consultor SEO" },
     ]}
   />
 
   <ServiceHero
-    eyebrow="Consultor SEO en Cuenca"
+    eyebrow="Consultoría SEO · Ecuador y EE. UU."
     image={{ src: "/assets/optimizacion-motores-busqueda-seo.webp", alt: "Consultoría y posicionamiento SEO en Google" }}
-    badge={{ icon: "fa-location-dot", text: "SEO local en Cuenca y Ecuador" }}
+    badge={{ icon: "fa-chart-line", text: "SEO técnico, local y para IA" }}
     primaryCta={{ href: "/contacto", label: "Pide tu propuesta SEO" }}
     secondaryCta={{ href: "#proceso", label: "Ver cómo trabajo" }}
   >
-    <Fragment slot="title">Servicio de <span class="text-yellow-300">Posicionamiento SEO</span> en Ecuador</Fragment>
-    Soy Sebastián Armijos, desarrollador web y especialista SEO en <strong>Cuenca</strong>. Ayudo a <strong>pequeñas y medianas empresas</strong>, negocios locales de <strong>todo Ecuador</strong> y empresas que atienden al mercado hispano en EE. UU. a aparecer en Google y en las respuestas de IA cuando sus clientes buscan lo que venden.
+    <Fragment slot="title"><span class="text-yellow-300">Consultor SEO</span> para que tu negocio aparezca en Google</Fragment>
+    Soy Sebastián Armijos, <strong>consultor SEO</strong> y desarrollador web en Cuenca. Ayudo a <strong>pequeñas y medianas empresas</strong>, negocios locales de <strong>todo Ecuador</strong> y <strong>negocios hispanos en EE. UU.</strong> a aparecer en Google y en las respuestas de IA cuando sus clientes buscan lo que venden.
   </ServiceHero>
 
   <div class="container mx-auto px-4 py-16 space-y-24">
@@ -245,7 +260,7 @@ const pageSchema = serviceSchema({
     <section id="servicios">
       <div data-animate="up" class="text-center mb-12">
         <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
-          Servicios Clave de Optimización SEO
+          Consultoría SEO: qué incluye
         </h2>
         <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">
           Una estrategia SEO integral que cubre todos los frentes, respaldada
@@ -421,9 +436,8 @@ const pageSchema = serviceSchema({
         </h2>
         <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">
           Resultados reales y sostenibles que transforman tu presencia digital
-          en un canal de ventas continuo gracias a nuestros <strong
-            >servicios de posicionamiento web</strong
-          >.
+          en un canal de ventas continuo gracias a un trabajo constante de
+          <strong>posicionamiento web</strong>.
         </p>
       </div>
       <div data-animate-group="up" data-animate-stagger="0.1" class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
@@ -541,14 +555,14 @@ const pageSchema = serviceSchema({
 
   <FAQSection
     faqs={seoFaqs}
-    title="Preguntas frecuentes sobre posicionamiento SEO"
+    title="Preguntas frecuentes sobre consultoría SEO"
     description="Lo que más me preguntan antes de empezar un proyecto SEO."
   />
 
   <div class="container mx-auto px-4 pb-16">
     <ServiceCTA ctaLabel="Pide tu propuesta SEO">
       <Fragment slot="title">¿Listo para mejorar tus <span class="text-yellow-300" >resultados de búsqueda</span >?</Fragment>
-      Con mi <strong>servicio de posicionamiento SEO</strong> trabajamos para que tu negocio aparezca en Google cuando tus clientes te buscan, y atraigas consultas de forma continua sin pagar por cada clic.
+      Como tu <strong>consultor SEO</strong>, trabajo para que tu negocio aparezca en Google cuando tus clientes te buscan y atraigas consultas de forma continua, sin pagar por cada clic.
     </ServiceCTA>
   </div>
 </Layout>

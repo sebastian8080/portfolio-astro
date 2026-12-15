@@ -48,7 +48,7 @@ export const services: Service[] = [
   },
   {
     slug: "posicionamiento-seo",
-    nombre: "Posicionamiento SEO",
+    nombre: "Consultoría SEO",
     descripcion:
       "Mejoramos la visibilidad de tu sitio web en los motores de búsqueda para atraer más tráfico orgánico y clientes potenciales.",
     highlights: [
