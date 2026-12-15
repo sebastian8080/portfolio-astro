@@ -19,12 +19,42 @@ const servicesGallery = services.map((service) => ({
 
 const videoBannerHomePath = "/assets/video/video-banner-home.mp4";
 
+const pageTitle = "Diseño y Desarrollo Web en Cuenca | Sebastián Armijos";
+const pageDescription =
+  "Diseño web y desarrollo de páginas web a medida en Cuenca, Ecuador. Sitios rápidos y optimizados para SEO, para negocios de Ecuador y EE. UU.";
+
+const homeFaqs = [
+  {
+    question: "¿Qué incluye tu servicio de diseño web?",
+    answer:
+      "Incluye el <strong>diseño y desarrollo web</strong> completo: planificación, diseño de la interfaz, programación a medida, optimización para SEO y velocidad, y la publicación del sitio. Puedes ver el detalle en mi servicio de <a href=\"/servicios/desarrollo-web-profesional\" class=\"text-purple-600 dark:text-purple-400 underline\">diseño de páginas web</a>.",
+  },
+  {
+    question:
+      "¿Por qué contratar a un desarrollador web independiente en lugar de una agencia?",
+    answer:
+      "Contratar a un <strong>desarrollador web</strong> independiente te da comunicación directa, costos más eficientes y decisiones más rápidas. Tienes un único punto de contacto que conoce tu proyecto de principio a fin.",
+  },
+  {
+    question: "¿Qué tipos de proyectos desarrollas?",
+    answer:
+      "Desde <strong>páginas web corporativas</strong> y <strong>landing pages</strong> orientadas a ventas hasta <strong>software a medida</strong> y aplicaciones web con Laravel, Next.js y Astro.",
+  },
+  {
+    question: "¿Trabajas con negocios fuera de Cuenca o en Estados Unidos?",
+    answer:
+      "Sí. Trabajo de forma remota con negocios de <strong>todo Ecuador</strong> y con <strong>negocios hispanos en Estados Unidos</strong>. Cotizo en dólares y la hora de Ecuador coincide con la del Este de EE. UU. en invierno (una hora de diferencia en verano), así que coordinar reuniones es sencillo.",
+  },
+  {
+    question: "¿Ofreces una consulta gratuita para mi proyecto?",
+    answer:
+      "Sí, ofrezco una <strong>consulta inicial gratuita</strong> para conocer tu idea, el alcance y las tecnologías más adecuadas. Después te envío una cotización transparente. Puedes <a href=\"/contacto\" class=\"text-purple-600 dark:text-purple-400 underline\">escribirme aquí</a>.",
+  },
+];
+
 ---
 
-<Layout
-  title="Desarrollador Web en Cuenca, Ecuador | Software a medida"
-  description="Desarrollador Web en Cuenca | Experiencia en Desarrollo y Soluciones Web. Posicionamiento SEO. Impulsa tu negocio ahora. ¡Contáctame hoy!"
->
+<Layout title={pageTitle} description={pageDescription}>
   <section
     class="relative h-[80vh] md:h-[90vh] flex items-center justify-center overflow-hidden bg-gray-900"
   >
@@ -45,14 +75,16 @@ const videoBannerHomePath = "/assets/video/video-banner-home.mp4";
       class="relative z-10 text-center text-white p-6 bg-black bg-opacity-40 rounded-lg max-w-2xl mx-auto shadow-lg"
     >
       <h1 data-hero-step class="text-3xl md:text-4xl font-extrabold leading-tight mb-4">
-        Desarrollador de Software <br />
-        <span class="text-purple-400">en Cuenca</span>
+        Diseño y Desarrollo Web <br />
+        <span class="text-purple-400">en Cuenca, Ecuador</span>
       </h1>
-      <p data-hero-step class="text-gray-300 text-sm italic">Software Development</p>
+      <p data-hero-step class="text-gray-300 text-sm italic">
+        Páginas web, software a medida y SEO
+      </p>
       <p data-hero-step class="text-lg md:text-xl mt-4 font-light leading-relaxed">
-        <strong>Desarrollador web en Cuenca</strong> enfocado en crear <strong
-          >experiencias digitales rápidas y modernas</strong
-        > que impulsan tu negocio.
+        Soy Sebastián Armijos, <strong>desarrollador web en Cuenca</strong>. Hago
+        <strong>diseño web</strong> y desarrollo de sitios rápidos y modernos que
+        impulsan tu negocio, en Ecuador y para negocios hispanos en EE. UU.
       </p>
       <div
         data-hero-step
@@ -81,14 +113,15 @@ const videoBannerHomePath = "/assets/video/video-banner-home.mp4";
       data-animate="up"
       class="text-4xl font-extrabold text-gray-800 dark:text-gray-100 text-center mb-12"
     >
-      Conoces nuestros <strong class="text-purple-700 dark:text-purple-400"
-        >servicios de Desarrollo de Software</strong
+      Servicios de <strong class="text-purple-700 dark:text-purple-400"
+        >diseño y desarrollo web</strong
       >
     </h2>
-    <p data-animate="up" class="text-center text-gray-700 dark:text-gray-300">
-      Si necesitas algún tipo de <strong
-        class="text-purple-700 dark:text-purple-400">software a medida</strong
-      >, ¡también lo realizamos!
+    <p data-animate="up" class="text-center text-gray-700 dark:text-gray-300 max-w-2xl mx-auto px-4">
+      Diseño de páginas web, posicionamiento SEO y auditorías técnicas. Y si
+      necesitas <strong class="text-purple-700 dark:text-purple-400"
+        >software a medida</strong
+      >, también lo desarrollo.
     </p>
     <Gallery images={servicesGallery} />
   </section>
@@ -103,12 +136,13 @@ const videoBannerHomePath = "/assets/video/video-banner-home.mp4";
   >
     <div class="max-w-screen-2xl mx-auto px-4 md:px-8 text-center">
       <h2 data-animate="up" class="text-3xl md:text-4xl font-extrabold text-white mb-4">
-        Desarrollo web para toda <span class="text-purple-400">Ecuador</span>,
-        trabajando 100% remoto
+        Diseño web para todo <span class="text-purple-400">Ecuador</span> y
+        negocios hispanos en <span class="text-purple-400">EE. UU.</span>
       </h2>
       <p data-animate="up" class="text-lg text-gray-300 max-w-3xl mx-auto mb-6">
-        Trabajando desde Cuenca, Azuay, ofrezco desarrollo web y
-        posicionamiento SEO para empresas y emprendedores en todo el país.
+        Desde Cuenca, Azuay, trabajo 100% remoto: ofrezco desarrollo web y
+        posicionamiento SEO para empresas y emprendedores de todo el país y
+        para negocios hispanos en Estados Unidos.
       </p>
       <ul
         data-animate-group="zoom"
@@ -136,10 +170,13 @@ const videoBannerHomePath = "/assets/video/video-banner-home.mp4";
         <li data-animate-item class="bg-gray-800 text-gray-400 text-base font-medium px-4 py-2 rounded-full border border-gray-700 cursor-default transition-all duration-200 hover:bg-gray-700 hover:border-gray-500 hover:text-gray-200 hover:scale-105">
           + más ciudades
         </li>
+        <li data-animate-item class="bg-purple-900/40 text-purple-200 text-base font-medium px-4 py-2 rounded-full border border-purple-700/50 cursor-default transition-all duration-200 hover:bg-purple-700/60 hover:border-purple-400 hover:text-white hover:scale-105">
+          Negocios hispanos en EE. UU.
+        </li>
       </ul>
     </div>
   </section>
 
-  <FAQSection />
+  <FAQSection faqs={homeFaqs} />
   <HomeBlogSection />
 </Layout>

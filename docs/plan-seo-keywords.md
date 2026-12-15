@@ -141,7 +141,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
 
 ### Fase 1: ajustes en páginas existentes (empezar aquí)
 
-- [ ] **1.1 Home (`/`)**
+- [x] **1.1 Home (`/`)**
   - Keyword principal: **diseño web** (EC 1.000 · US 260). Secundarias: desarrollador web, desarrollo web, diseño y desarrollo web.
   - Alinear title y H1. Propuesta: Title "Diseño y Desarrollo Web en Cuenca, Ecuador | Sebastián Armijos" · H1 "Diseño y Desarrollo Web en Cuenca, Ecuador". Mantén la mención a software a medida en el subtítulo o en un H2.
   - Añade una línea o sección corta indicando que también se atiende a negocios hispanos en EE.UU., si Sebastián lo confirma (TODO).
