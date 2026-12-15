@@ -15,6 +15,7 @@ export const absoluteUrl = (path: string): string =>
   new URL(path, SITE).toString();
 
 export const PERSON_ID = absoluteUrl("/#person");
+export const WEBSITE_ID = absoluteUrl("/#website");
 export const BUSINESS_ID = absoluteUrl("/#business");
 
 export const CONTACT = {
@@ -46,6 +47,18 @@ type JsonLd = Record<string, unknown>;
 
 /** Referencia corta a una entidad ya definida. */
 const ref = (id: string) => ({ "@id": id });
+
+/** Nombre del sitio que Google muestra encima de cada resultado. */
+export const websiteSchema = (): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  name: "Sebastián Armijos",
+  alternateName: ["Sebastián Armijos | Desarrollador Web", "sebasarmijos.dev"],
+  url: absoluteUrl("/"),
+  inLanguage: "es",
+  publisher: ref(PERSON_ID),
+});
 
 export const personSchema = (): JsonLd => ({
   "@context": "https://schema.org",

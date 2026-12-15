@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsapp from "../components/FloatingWhatsapp.astro";
 import { ClientRouter } from "astro:transitions";
-import { personSchema, businessSchema } from "../lib/schema";
+import { websiteSchema, personSchema, businessSchema } from "../lib/schema";
 interface Props {
   title: string;
   description: string;
@@ -31,7 +31,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Entidades globales (persona y negocio). Las páginas las referencian por @id.
 const siteEntitiesSchema = {
   "@context": "https://schema.org",
-  "@graph": [personSchema(), businessSchema()].map(
+  "@graph": [websiteSchema(), personSchema(), businessSchema()].map(
     ({ "@context": _context, ...entity }) => entity,
   ),
 };
