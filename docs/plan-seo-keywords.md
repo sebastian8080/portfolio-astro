@@ -153,7 +153,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
   - Principal: **consultor SEO** (US 170 · EC 20 subiendo). Secundarias: consultoría SEO, especialista en SEO, experto SEO, posicionamiento SEO, posicionamiento web.
   - Nuevo title y H1 orientados a "Consultor SEO", válidos para Ecuador y EE.UU. (no limitar a Ecuador). **No cambies el slug.**
   - FAQs: qué hace un consultor SEO, diferencia con una agencia SEO y cuánto tarda en verse resultados.
-- [ ] **1.4 `/blog/como-crear-pagina-web`**
+- [x] **1.4 `/blog/como-crear-pagina-web`** (pendiente: enlazar desde la sección 15 a la landing 2.3 y desde la sección 6 al artículo 3.4 cuando existan)
   - Añade la intención **"crear página web para mi negocio"** (US 260, +1.100%; además "crear páginas web" EC 720 · US 480).
   - Nueva sección H2 "Cómo crear una página web para tu negocio", con un CTA a la landing de la tarea 2.3.
   - Sección breve "Wix vs. página web a medida", que luego enlazará al artículo de la fase 3.
