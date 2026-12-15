@@ -11,20 +11,40 @@ interface Props {
 }
 
 const { images } = Astro.props;
+
+// Rejilla de 2 columnas (tablet) y 3 (escritorio) en la que la última fila
+// incompleta queda centrada: cada tarjeta ocupa 2 de 4 / 6 columnas y las de
+// la última fila arrancan en la columna que las centra.
+const total = images.length;
+const centerClasses = (index: number): string => {
+  const classes: string[] = [];
+  const lastOddInTablet = total % 2 === 1 && index === total - 1;
+  if (lastOddInTablet) classes.push("sm:col-start-2");
+
+  if (total % 3 === 2 && index === total - 2) classes.push("lg:col-start-2");
+  else if (total % 3 === 1 && index === total - 1) classes.push("lg:col-start-3");
+  else if (lastOddInTablet) classes.push("lg:col-start-auto");
+
+  return classes.join(" ");
+};
 ---
 
 <section class="py-10">
   <div class="mx-auto max-w-screen-2xl px-4 md:px-8">
     <div
       data-animate-group="up"
-      class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4 xl:gap-8"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-4 md:gap-6 lg:grid-cols-6 xl:gap-8"
     >
       {
-        images.map((image) => (
+        images.map((image, index) => (
           <a
             href={image.href || "#"}
             data-animate-item
-            class="group relative flex h-48 sm:h-64 items-end overflow-hidden rounded-lg bg-gray-100 shadow-lg md:h-72 transform transition-transform duration-300 hover:scale-[1.03]"
+            class:list={[
+              "group relative flex h-48 sm:h-64 items-end overflow-hidden rounded-lg bg-gray-100 shadow-lg md:h-72 transform transition-transform duration-300 hover:scale-[1.03]",
+              "sm:col-span-2",
+              centerClasses(index),
+            ]}
           >
             <img
               src={image.src}

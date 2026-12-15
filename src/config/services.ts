@@ -83,6 +83,24 @@ export const services: Service[] = [
     },
   },
   {
+    slug: "seo-local",
+    nombre: "SEO Local",
+    descripcion:
+      "Optimizo tu ficha de Google Business Profile, tus reseñas y tus directorios para que aparezcas en Google Maps cuando te buscan cerca.",
+    highlights: [
+      "Google Business Profile optimizado",
+      "Sistema para pedir y responder reseñas",
+      "Alta en Bing Places y Yelp",
+    ],
+    imagen: "/assets/optimizacion-motores-busqueda-seo.webp",
+    icono: "fas fa-location-dot",
+    color: "bg-red-500",
+    guide: {
+      icon: "fa-solid fa-location-dot",
+      situation: "Tengo un negocio local y no aparezco en Google Maps",
+    },
+  },
+  {
     slug: "auditoria-tecnica",
     nombre: "Auditoría Técnica",
     descripcion:

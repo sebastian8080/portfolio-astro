@@ -1,0 +1,320 @@
+---
+import Layout from "../../layouts/layout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ServiceHero from "../../components/ServiceHero.astro";
+import ServiceCTA from "../../components/ServiceCTA.astro";
+import FAQSection from "../../components/FAQSection.astro";
+import { serviceSchema } from "../../lib/schema";
+
+// Keyword principal: "SEO local". Secundarias: Google Business Profile,
+// posicionamiento en Google Maps, reseñas, agencia SEO local.
+// TODO enlace interno pendiente: artículo 3.3 "Guía de SEO local y Google
+// Business Profile" (enlazar desde la sección "¿Qué es el SEO local?").
+const pageTitle = "SEO Local y Google Business Profile para Negocios";
+const pageDescription =
+  "SEO local para aparecer en Google Maps: optimizo tu ficha de Google Business Profile, tus reseñas y tus directorios. Negocios de Ecuador y EE. UU.";
+
+const linkClass = "text-purple-600 dark:text-purple-400 underline";
+
+const includes = [
+  {
+    icon: "fa-store",
+    title: "Google Business Profile",
+    desc: "Creo o gestiono tu ficha: categorías, servicios, horarios, área de servicio, fotos y publicaciones, para que Google la muestre cuando buscan lo que ofreces.",
+  },
+  {
+    icon: "fa-star",
+    title: "Reseñas",
+    desc: "Te dejo un sistema sencillo para pedir reseñas a tus clientes y responderlas, una de las señales que más pesan en Google Maps.",
+  },
+  {
+    icon: "fa-address-card",
+    title: "NAP y directorios",
+    desc: "Unifico tu nombre, dirección y teléfono en tu web, tus redes y directorios como Bing Places y Yelp, para que Google confíe en los datos de tu negocio.",
+  },
+  {
+    icon: "fa-map-location-dot",
+    title: "Páginas locales",
+    desc: "Si atiendes varias ciudades, creo páginas con contenido real para cada zona, no copias con el nombre de la ciudad cambiado.",
+  },
+  {
+    icon: "fa-code",
+    title: "SEO técnico local",
+    desc: "Datos estructurados de negocio local, mapa, datos de contacto visibles y una web rápida en el celular, que es desde donde se hacen estas búsquedas.",
+  },
+  {
+    icon: "fa-chart-line",
+    title: "Seguimiento",
+    desc: "Cada mes reviso las llamadas, las solicitudes de ruta y los clics que llegan desde tu ficha, además de tus posiciones en Search Console.",
+  },
+];
+
+const reviewSteps = [
+  {
+    icon: "fa-qrcode",
+    title: "Enlace directo y código QR",
+    desc: "Desde tu ficha saco el enlace que abre directamente la ventana para dejar una reseña y preparo un código QR con él.",
+  },
+  {
+    icon: "fa-comment-dots",
+    title: "Mensajes listos para enviar",
+    desc: "Plantillas cortas para WhatsApp y correo, para enviar justo después de entregar el servicio o cerrar la venta, cuando tu cliente está más dispuesto.",
+  },
+  {
+    icon: "fa-print",
+    title: "Material para tu local",
+    desc: "Un diseño simple con el QR para imprimir como tarjeta, cartel en el mostrador o nota en la factura, si atiendes en persona.",
+  },
+  {
+    icon: "fa-reply",
+    title: "Respuesta a cada reseña",
+    desc: "Plantillas para responder las reseñas positivas y, sobre todo, las negativas: con calma, ofreciendo una solución y sin discutir.",
+  },
+  {
+    icon: "fa-chart-simple",
+    title: "Seguimiento mensual",
+    desc: "En el reporte ves cuántas reseñas nuevas llegaron y cómo evoluciona tu calificación promedio.",
+  },
+];
+
+const reviewDonts = [
+  "Comprar reseñas o pedírselas a empleados y familiares.",
+  "Ofrecer descuentos, regalos o cualquier beneficio a cambio de una reseña.",
+  "Pedir reseñas solo a los clientes contentos y filtrar a los demás.",
+];
+
+const processSteps = [
+  { icon: "fa-stethoscope", title: "Auditoría local", desc: "Reviso tu ficha, tu web, tus reseñas y a los competidores que hoy aparecen en el mapa." },
+  { icon: "fa-store", title: "Optimización de la ficha", desc: "Corrijo y completo tu Google Business Profile con la información que Google y tus clientes necesitan." },
+  { icon: "fa-address-card", title: "Directorios y NAP", desc: "Unifico tus datos en tu web, redes, Bing Places, Yelp y directorios de tu sector." },
+  { icon: "fa-star", title: "Sistema de reseñas", desc: "Te entrego el enlace, el QR, las plantillas y el material para pedir y responder reseñas." },
+  { icon: "fa-pen-nib", title: "Contenido local", desc: "Optimizo tus páginas de servicio y creo páginas por ciudad cuando tiene sentido." },
+  { icon: "fa-chart-line", title: "Reporte mensual", desc: "Llamadas, rutas, clics, reseñas y posiciones, con los próximos pasos." },
+];
+
+const faqs = [
+  {
+    question: "¿Qué es el SEO local y en qué se diferencia del SEO tradicional?",
+    answer:
+      "El <strong>SEO local</strong> se enfoca en las búsquedas con intención geográfica, como \"dentista en Cuenca\" o \"plomero cerca de mí\". Su resultado más visible es aparecer en <strong>Google Maps</strong> y en el bloque de negocios con mapa. El SEO tradicional busca posicionar tu web en los resultados orgánicos sin importar desde dónde busca la persona.",
+  },
+  {
+    question: "¿Cuánto tarda en verse mi negocio en Google Maps?",
+    answer:
+      "Los cambios en una ficha bien optimizada suelen notarse antes que los del SEO tradicional, a veces en pocas semanas. Consolidar las primeras posiciones depende de la competencia de tu zona y de las reseñas que consigas, y normalmente toma de <strong>3 a 6 meses</strong>.",
+  },
+  {
+    question: "¿Necesito una dirección física para aparecer en Google Maps?",
+    answer:
+      "Necesitas una dirección real o un área de servicio. Si atiendes a domicilio o en la ubicación del cliente, Google permite <strong>ocultar tu dirección</strong> y mostrar solo las zonas que cubres. Lo que no se permite son direcciones falsas ni oficinas virtuales donde no atiendes.",
+  },
+  {
+    question: "¿Puedes gestionar la ficha de un negocio en Estados Unidos?",
+    answer:
+      "Sí. Gestiono la ficha de forma remota con <strong>acceso de administrador</strong>, sin que tengas que compartir tu contraseña. La verificación inicial de la ficha la hace el dueño del negocio, porque Google la pide desde la ubicación real; te guío en ese paso.",
+  },
+  {
+    question: "¿Cuánto cuesta el servicio de SEO local?",
+    answer:
+      "Depende de cuántas ubicaciones o ciudades quieras cubrir y de la competencia de tu sector. Primero reviso tu ficha y tu web, y te envío una <strong>propuesta con precio cerrado</strong>, sin compromiso.",
+  },
+  {
+    question: "¿Me conviene un consultor o una agencia de SEO local?",
+    answer:
+      "Una <strong>agencia SEO local</strong> suele asignar tu cuenta a un ejecutivo y repartir el trabajo entre varias personas. Conmigo hablas directamente con quien optimiza tu ficha y tu web, y las decisiones son más rápidas. Una agencia puede convenirte si además necesitas campañas de pago y redes sociales a gran escala.",
+  },
+  {
+    question: "¿Puedo comprar reseñas para subir más rápido?",
+    answer:
+      "No. Comprar reseñas, ofrecer algo a cambio o pedírselas a empleados va contra las políticas de Google, y puede terminar en la <strong>eliminación de las reseñas o la suspensión de tu ficha</strong>. Lo que funciona es pedirlas de forma constante a clientes reales.",
+  },
+];
+
+const pageSchema = serviceSchema({
+  name: "SEO local",
+  serviceType: "SEO local y Google Business Profile",
+  description: pageDescription,
+  path: Astro.url.pathname,
+});
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+
+  <Breadcrumb
+    items={[
+      { name: "Inicio", href: "/" },
+      { name: "Servicios", href: "/servicios" },
+      { name: "SEO Local" },
+    ]}
+  />
+
+  {/* TODO Sebastián: imagen compartida con Consultor SEO; reemplazar por una propia (p. ej., un mapa con pines). */}
+  <ServiceHero
+    eyebrow="SEO local · Ecuador y EE. UU."
+    image={{ src: "/assets/optimizacion-motores-busqueda-seo.webp", alt: "SEO local para aparecer en Google Maps" }}
+    badge={{ icon: "fa-location-dot", text: "Google Maps y Google Business Profile" }}
+    primaryCta={{ href: "/contacto", label: "Quiero aparecer en Google Maps" }}
+    secondaryCta={{ href: "#incluye", label: "Ver qué incluye" }}
+  >
+    <Fragment slot="title"><span class="text-yellow-300">SEO Local</span> para que tus clientes te encuentren en Google Maps</Fragment>
+    Soy Sebastián Armijos y con mi servicio de <strong>SEO local</strong> optimizo tu ficha de Google Business Profile, tus reseñas y tu web para que aparezcas cuando buscan lo que ofreces en tu ciudad, en <strong>Ecuador</strong> o en <strong>EE. UU.</strong>
+  </ServiceHero>
+
+  <div class="container mx-auto px-4 py-16 space-y-24">
+    <!-- QUÉ ES -->
+    <section data-animate="up" class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: #6a1a7b;">
+        ¿Qué es el SEO local?
+      </h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+        Cuando alguien busca "restaurante cerca de mí" o "abogado en Guayaquil", Google muestra un mapa con tres negocios antes que cualquier otro resultado. El <strong>posicionamiento en Google Maps</strong> decide quién aparece ahí, y depende de tres factores: qué tan relevante es tu ficha para la búsqueda, qué tan cerca estás de quien busca y qué tan conocido y bien valorado es tu negocio.
+      </p>
+    </section>
+
+    <!-- QUÉ INCLUYE -->
+    <section id="incluye">
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Qué incluye mi servicio de SEO local
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">
+          Todo lo que influye en que tu negocio aparezca, y en que te elijan, cuando te buscan cerca.
+        </p>
+      </div>
+
+      <div data-animate-group="up" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          includes.map((item) => (
+            <div data-animate-item class="border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow hover:shadow-lg transition-shadow duration-300">
+              <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center mb-4">
+                <i class={`fa-solid ${item.icon} text-xl text-purple-600`} />
+              </div>
+              <h3 class="text-lg font-bold text-purple-700 mb-2">{item.title}</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- MERCADOS -->
+    <section class="grid md:grid-cols-2 gap-8">
+      <div data-animate="left" class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-8 md:p-10">
+        <i class="fa-solid fa-mountain-city text-3xl text-purple-600 mb-4" aria-hidden="true"></i>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4" style="color: #6a1a7b;">
+          SEO local para negocios en Cuenca y Ecuador
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+          Trabajo desde Cuenca con negocios de una sola ciudad y con empresas que atienden varias, como Quito, Guayaquil o Loja. Si tienes un local, optimizamos tu ficha para tu zona; si atiendes en varias ciudades, cada una tiene su página y su estrategia.
+        </p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+          En Cuenca puedo reunirme contigo en persona; con el resto del país trabajamos de forma remota.
+        </p>
+      </div>
+      <div data-animate="right" class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-8 md:p-10">
+        <i class="fa-solid fa-flag-usa text-3xl text-purple-600 mb-4" aria-hidden="true"></i>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4" style="color: #6a1a7b;">
+          SEO local para negocios hispanos en EE. UU.
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+          Si tu negocio atiende a clientes de habla hispana en Estados Unidos, optimizo tu ficha y tu web para las búsquedas en español, te ayudo a conseguir reseñas en español y doy de alta tu negocio en <strong>Yelp</strong> y <strong>Bing Places</strong>, que allá pesan más que en Latinoamérica.
+        </p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+          Todo se gestiona de forma remota, con acceso de administrador a tu ficha. Cotizo en dólares y coordinamos por videollamada, correo o WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <!-- SISTEMA DE RESEÑAS -->
+    <section class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-8 md:p-14">
+      <div data-animate="up" class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Un sistema para conseguir más reseñas
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Las reseñas no llegan solas: las consigue el negocio que las pide en el momento justo. Te dejo todo listo para que pedirlas sea fácil y constante.
+        </p>
+      </div>
+
+      <ol data-animate-group="up" data-animate-stagger="0.08" class="grid md:grid-cols-2 lg:grid-cols-5 gap-6 list-none p-0">
+        {
+          reviewSteps.map((step, index) => (
+            <li data-animate-item class="relative bg-white dark:bg-gray-700 rounded-2xl p-6 shadow-sm">
+              <span class="absolute -top-3 -left-3 w-9 h-9 bg-purple-700 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">
+                {index + 1}
+              </span>
+              <i class={`fa-solid ${step.icon} block text-2xl text-purple-600 mb-3`} />
+              <h3 class="font-bold text-gray-900 dark:text-gray-100 mb-2">{step.title}</h3>
+              <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{step.desc}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div data-animate="up" class="mt-10 max-w-3xl mx-auto bg-white dark:bg-gray-700 border-l-4 border-red-500 rounded-xl p-6">
+        <h3 class="font-bold text-gray-900 dark:text-gray-100 mb-3">
+          <i class="fa-solid fa-triangle-exclamation text-red-500 mr-2" aria-hidden="true"></i>
+          Lo que nunca hago (va contra las políticas de Google)
+        </h3>
+        <ul class="space-y-2 text-gray-700 dark:text-gray-300 text-sm">
+          {
+            reviewDonts.map((item) => (
+              <li class="flex gap-2">
+                <i class="fa-solid fa-xmark text-red-500 mt-1" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mt-4">
+          Estas prácticas pueden hacer que Google elimine tus reseñas o suspenda tu ficha. Un ritmo constante de reseñas reales vale mucho más.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section>
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Cómo trabajo tu SEO local
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Seis pasos, de la auditoría al reporte mensual, para que sepas siempre qué se está haciendo.
+        </p>
+      </div>
+
+      <div data-animate-group="up" data-animate-stagger="0.08" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          processSteps.map((step, index) => (
+            <div data-animate-item class="flex items-start gap-4 border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow">
+              <span class="w-10 h-10 bg-purple-700 text-white rounded-full flex items-center justify-center font-bold text-sm shrink-0">
+                {index + 1}
+              </span>
+              <div>
+                <h3 class="text-lg font-bold text-purple-700 mb-1">{step.title}</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{step.desc}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p data-animate="up" class="text-center text-gray-600 dark:text-gray-400 mt-8 max-w-2xl mx-auto">
+        El SEO local funciona mejor junto con una estrategia completa. Si quieres posicionar también tu web en todo el país, revisa mi servicio de <a href="/servicios/posicionamiento-seo" class={linkClass}>consultoría SEO</a> o empieza con una <a href="/servicios/auditoria-tecnica" class={linkClass}>auditoría técnica</a>.
+      </p>
+    </section>
+  </div>
+
+  <FAQSection
+    faqs={faqs}
+    title="Preguntas frecuentes sobre SEO local"
+    description="Lo que más me preguntan los negocios que quieren aparecer en Google Maps."
+  />
+
+  <div class="container mx-auto px-4 pb-16">
+    <ServiceCTA ctaLabel="Quiero aparecer en Google Maps">
+      <Fragment slot="title">¿Tus clientes te encuentran <span class="text-yellow-300">cuando te buscan cerca</span>?</Fragment>
+      Reviso tu ficha de Google Business Profile y te digo qué está frenando tu <strong>posicionamiento en Google Maps</strong>, sin compromiso.
+    </ServiceCTA>
+  </div>
+</Layout>

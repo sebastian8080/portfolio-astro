@@ -161,7 +161,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
 
 ### Fase 2: páginas nuevas
 
-- [ ] **2.1 Servicio de SEO local** (sugerido: `/servicios/seo-local`)
+- [x] **2.1 Servicio de SEO local** (sugerido: `/servicios/seo-local`)
   - Principal: **SEO local** (US 9.900 subiendo · EC 30). Secundarias: Google Business Profile, posicionamiento en Google Maps, reseñas, agencia SEO local.
   - Una sección para negocios en Cuenca y Ecuador y otra para negocios hispanos en EE.UU.
   - Schema `Service` + `FAQPage`. Añádelo al listado de `/servicios`.
