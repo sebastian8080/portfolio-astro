@@ -1,0 +1,272 @@
+---
+import Layout from "../layouts/layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import ServiceHero from "../components/ServiceHero.astro";
+import ServiceCTA from "../components/ServiceCTA.astro";
+import FAQSection from "../components/FAQSection.astro";
+import { serviceSchema } from "../lib/schema";
+
+// Landing para EE. UU. (tarea 2.3). No es un servicio aparte, por eso no está
+// en services.ts: es la entrada al servicio de diseño web para ese mercado.
+// Keyword principal: "crear página web para negocio".
+// Secundarias: crear una página web para mi negocio, diseño de páginas web,
+// agencia de diseño web.
+//
+// TODO Sebastián, por confirmar (no publicar nada de esto sin confirmarlo):
+// - Métodos de pago internacionales que aceptas, para una FAQ propia.
+// Precios confirmados por Sebastián el 22 dic 2026 (ver `plans`).
+// Decisión (22 dic 2026): por ahora no se ofrecen sitios bilingües.
+// TODO: enlazar a /precios cuando exista (tarea 2.4).
+const pageTitle = "Crear Página Web para Negocios Hispanos en EE. UU.";
+const pageDescription =
+  "¿Quieres crear una página web para tu negocio en EE. UU.? Diseño sitios a medida en español, con cotización en dólares y trato directo contigo.";
+
+const linkClass = "text-purple-600 dark:text-purple-400 underline";
+
+const includes = [
+  {
+    icon: "fa-pen-ruler",
+    title: "Diseño a medida",
+    desc: "Un sitio pensado para tu negocio y tu marca, no una plantilla que usan otros miles.",
+  },
+  {
+    icon: "fa-list-check",
+    title: "Servicios bien explicados",
+    desc: "Cada cliente encuentra rápido lo que busca y Google entiende todo lo que ofreces.",
+  },
+  {
+    icon: "fa-phone",
+    title: "Contacto a un toque",
+    desc: "Botones de llamada, WhatsApp y formulario siempre a la vista, sobre todo en el celular.",
+  },
+  {
+    icon: "fa-map-location-dot",
+    title: "Tu zona de servicio",
+    desc: "Las ciudades o estados que atiendes, explicados con claridad para tus clientes y para Google.",
+  },
+  {
+    icon: "fa-gauge-high",
+    title: "Rápida en el celular",
+    desc: "Código liviano y diseño responsivo para que nadie se vaya mientras espera que cargue.",
+  },
+  {
+    icon: "fa-magnifying-glass",
+    title: "Base de SEO",
+    desc: "Títulos, metadatos, datos estructurados y sitemap listos desde el lanzamiento.",
+  },
+];
+
+// Precios "desde" en USD, con formato de EE. UU. (coma para los miles).
+const plans = [
+  {
+    name: "Landing page",
+    price: "$600",
+    desc: "Una sola página con un objetivo claro: que te llamen, te escriban o agenden una cita.",
+    features: ["Diseño adaptado a tu marca", "Botones de llamada y WhatsApp", "Formulario de contacto"],
+  },
+  {
+    name: "Web informativa",
+    price: "$1,200",
+    desc: "La presencia completa que necesita un negocio pequeño: inicio, servicios, sobre ti y contacto.",
+    features: ["De 4 a 6 páginas", "Base de SEO en cada página", "Mapa y zona de servicio"],
+  },
+  {
+    name: "Web con blog y SEO",
+    price: "$2,200",
+    desc: "Para negocios que quieren conseguir clientes desde Google de forma constante.",
+    features: ["Investigación de palabras clave", "Una página por cada servicio", "Blog y datos estructurados"],
+  },
+];
+
+const processSteps = [
+  {
+    icon: "fa-video",
+    title: "Conversamos",
+    desc: "Una consulta inicial gratuita para conocer tu negocio, tus clientes y lo que necesitas.",
+  },
+  {
+    icon: "fa-file-invoice-dollar",
+    title: "Cotización en dólares",
+    desc: "Te envío una propuesta cerrada, con el alcance y el plazo definidos antes de empezar.",
+  },
+  {
+    icon: "fa-laptop-code",
+    title: "Diseño y desarrollo",
+    desc: "Validas el diseño primero y luego lo programo. Resolvemos las dudas por correo o WhatsApp.",
+  },
+  {
+    icon: "fa-rocket",
+    title: "Lanzamiento y soporte",
+    desc: "Publico tu página y te acompaño después para resolver dudas y hacer ajustes.",
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Qué necesito para crear una página web para mi negocio?",
+    answer:
+      `Para empezar basta con tener claro <strong>qué servicios ofreces, en qué zonas atiendes y cómo quieres que te contacten</strong>. El logo, las fotos y los textos los vamos reuniendo durante el proyecto. Si prefieres hacerla por tu cuenta, tengo una guía sobre <a href="/blog/como-crear-pagina-web" class="${linkClass}">cómo crear una página web desde cero</a>.`,
+  },
+  {
+    question: "¿Cómo trabajamos si tú estás en Ecuador y yo en Estados Unidos?",
+    answer:
+      "Todo el proyecto se hace de forma <strong>remota</strong>, por videollamada, correo o WhatsApp. La hora de Ecuador coincide con la del Este de EE. UU. en invierno y solo hay una hora de diferencia en verano, así que coordinar reuniones es sencillo.",
+  },
+  {
+    question: "¿Cuánto tarda en estar lista mi página web?",
+    answer:
+      `Un sitio a medida suele tomar entre <strong>2 y 6 semanas</strong>, según su complejidad y lo rápido que tengamos los textos e imágenes. Aquí explico <a href="/blog/cuanto-tiempo-tarda-hacer-pagina-web" class="${linkClass}">de qué depende el plazo</a>.`,
+  },
+  {
+    question: "¿Es mejor contratarte a ti o a una agencia de diseño web?",
+    answer:
+      "Una <strong>agencia de diseño web</strong> puede convenirte si necesitas un equipo grande que también lleve campañas y redes sociales. Conmigo tratas directamente, y en español, con quien diseña y programa tu página, lo que hace las decisiones más rápidas.",
+  },
+  {
+    question: "¿Mi negocio aparecerá en Google?",
+    answer:
+      `Tu página queda lista para que Google la rastree y la indexe, pero nadie puede garantizarte una posición. Si atiendes en una ciudad concreta, puedes sumar mi servicio de <a href="/servicios/seo-local" class="${linkClass}">SEO local</a> para trabajar tu presencia en Google Maps.`,
+  },
+];
+
+const pageSchema = serviceSchema({
+  name: "Páginas web para negocios hispanos en Estados Unidos",
+  serviceType: "Diseño y desarrollo web",
+  description: pageDescription,
+  path: Astro.url.pathname,
+  areaServed: [{ "@type": "Country", name: "United States" }],
+});
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+
+  <Breadcrumb
+    items={[
+      { name: "Inicio", href: "/" },
+      { name: "Página web para negocios hispanos en EE. UU." },
+    ]}
+  />
+
+  {/* TODO Sebastián: imagen compartida con Desarrollo Web; reemplazar por una propia de la landing. */}
+  <ServiceHero
+    eyebrow="Negocios hispanos en EE. UU."
+    image={{ src: "/assets/desarrollo-web-profesional.webp", alt: "Página web para un negocio hispano en Estados Unidos" }}
+    badge={{ icon: "fa-dollar-sign", text: "Cotización cerrada en dólares" }}
+    primaryCta={{ href: "/contacto", label: "Quiero mi página web" }}
+    secondaryCta={{ href: "#precios", label: "Ver precios" }}
+  >
+    <Fragment slot="title">Crear una <span class="text-yellow-300">página web para tu negocio</span> en EE.&nbsp;UU., sin complicaciones</Fragment>
+    Si quieres <strong>crear una página web para tu negocio</strong>, yo me encargo del diseño, la programación y la publicación. Tú hablas en español y directamente con quien la hace.
+  </ServiceHero>
+
+  <div class="container mx-auto px-4 py-16 space-y-24">
+    <!-- QUÉ INCLUYE -->
+    <section id="incluye">
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Qué incluye la página web para tu negocio
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">
+          Lo necesario para que un cliente te encuentre, confíe en ti y te contacte.
+        </p>
+      </div>
+
+      <div data-animate-group="up" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          includes.map((item) => (
+            <div data-animate-item class="border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow hover:shadow-lg transition-shadow duration-300">
+              <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center mb-4">
+                <i class={`fa-solid ${item.icon} text-xl text-purple-600`} aria-hidden="true" />
+              </div>
+              <h3 class="text-lg font-bold text-purple-700 dark:text-purple-400 mb-2">{item.title}</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p data-animate="up" class="text-center text-gray-600 dark:text-gray-400 mt-8 max-w-2xl mx-auto">
+        Puedes ver más detalles en mi servicio de <a href="/servicios/desarrollo-web-profesional" class={linkClass}>diseño de páginas web</a>. Si necesitas reservas, pagos o un portal para tus clientes, revisa el de <a href="/servicios/desarrollo-aplicaciones-web" class={linkClass}>aplicaciones web</a>.
+      </p>
+    </section>
+
+    <!-- PROCESO -->
+    <section id="proceso">
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          Cómo creamos tu página web a distancia
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Trabajo desde Cuenca, Ecuador, con un horario casi igual al del Este de EE. UU.
+        </p>
+      </div>
+
+      <ol data-animate-group="up" data-animate-stagger="0.08" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 list-none p-0">
+        {
+          processSteps.map((step, index) => (
+            <li data-animate-item class="relative border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow">
+              <span class="absolute -top-3 -left-3 w-9 h-9 bg-purple-700 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">
+                {index + 1}
+              </span>
+              <i class={`fa-solid ${step.icon} block text-2xl text-purple-600 mb-3`} aria-hidden="true" />
+              <h3 class="text-lg font-bold text-purple-700 dark:text-purple-400 mb-2">{step.title}</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{step.desc}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- PRECIO -->
+    <section id="precios">
+      <div data-animate="up" class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+          ¿Cuánto cuesta crear una página web para un negocio?
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+          Precios de partida en dólares. Después de conversar te envío una cotización cerrada, sin costos ocultos.
+        </p>
+      </div>
+
+      <div data-animate-group="up" class="grid md:grid-cols-3 gap-6">
+        {
+          plans.map((plan) => (
+            <div data-animate-item class="border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-8 shadow">
+              <h3 class="text-xl font-bold text-purple-700 dark:text-purple-400">{plan.name}</h3>
+              <p class="mt-3 text-gray-900 dark:text-gray-100">
+                <span class="text-sm">Desde</span>{" "}
+                <span class="text-4xl font-extrabold">{plan.price}</span>{" "}
+                <span class="text-sm">USD</span>
+              </p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mt-4">{plan.desc}</p>
+              <ul class="mt-5 space-y-2 list-none p-0">
+                {plan.features.map((feature) => (
+                  <li class="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                    <i class="fa-solid fa-check text-purple-600 mt-1" aria-hidden="true" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p data-animate="up" class="text-center text-sm text-gray-600 dark:text-gray-400 mt-8 max-w-2xl mx-auto">
+        El dominio y el hosting se pagan aparte. El precio final depende de la cantidad de páginas y las funciones que necesites.
+      </p>
+    </section>
+  </div>
+
+  <FAQSection
+    faqs={faqs}
+    title="Preguntas frecuentes de negocios hispanos en EE. UU."
+    description="Lo que conviene saber antes de crear la página web de tu negocio."
+  />
+
+  <div class="container mx-auto px-4 pb-16">
+    <ServiceCTA ctaLabel="Quiero mi página web">
+      <Fragment slot="title">¿Creamos la <span class="text-yellow-300">página web de tu negocio</span>?</Fragment>
+      Cuéntame qué haces y en qué ciudad atiendes. La <strong>consulta inicial es gratuita</strong>.
+    </ServiceCTA>
+  </div>
+</Layout>

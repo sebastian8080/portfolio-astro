@@ -112,6 +112,8 @@ interface ServiceSchemaInput {
   /** Ruta relativa de la página, p. ej. Astro.url.pathname. */
   path: string;
   serviceType?: string;
+  /** Solo si la página se dirige a un mercado concreto. */
+  areaServed?: typeof AREA_SERVED;
 }
 
 export const serviceSchema = ({
@@ -119,6 +121,7 @@ export const serviceSchema = ({
   description,
   path,
   serviceType = name,
+  areaServed = AREA_SERVED,
 }: ServiceSchemaInput): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "Service",
@@ -126,7 +129,7 @@ export const serviceSchema = ({
   serviceType,
   description,
   url: absoluteUrl(path),
-  areaServed: AREA_SERVED,
+  areaServed,
   provider: ref(BUSINESS_ID),
 });
 

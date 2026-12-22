@@ -2,7 +2,7 @@
 title: "¿Cómo crear una página web desde cero en 2026?"
 h1text: "Guía Paso a Paso para Crear tu Página Web desde Cero"
 description: "Guía práctica para crear una página web para tu negocio desde cero: tipos de sitio, dominio, Wix o a medida, SEO básico y cuándo contratar ayuda."
-updatedDate: 2026-12-15
+updatedDate: 2026-12-22
 pubDate: 2026-05-10
 author: "Sebastián Armijos"
 image:
@@ -308,7 +308,7 @@ Una página para un negocio no es lo mismo que un blog personal o un portafolio.
 5. **Conecta las herramientas de Google:** Search Console para ver cómo te encuentran y Google Business Profile si atiendes en una ciudad concreta.
 6. **Si tus clientes son hispanos en Estados Unidos**, escribe en un español neutro, indica con claridad en qué ciudades o estados atiendes y considera una versión en inglés si también llegas a clientes que no hablan español.
 
-Si prefieres que alguien se encargue de todo esto, puedes ver cómo trabajo en mi servicio de [diseño de páginas web](/servicios/desarrollo-web-profesional) o [escribirme directamente](/contacto) para contarme tu proyecto. Y si quieres hacer números antes, revisa [cuánto cuesta una página web](/blog/cuanto-cuesta-una-pagina-web-en-cuenca) y [cuánto tiempo tarda hacerla](/blog/cuanto-tiempo-tarda-hacer-pagina-web).
+Si prefieres que alguien se encargue de todo esto, puedes ver cómo trabajo en mi servicio de [diseño de páginas web](/servicios/desarrollo-web-profesional) o [escribirme directamente](/contacto) para contarme tu proyecto. Si tu negocio está en Estados Unidos, preparé una página sobre [páginas web para negocios hispanos en EE. UU.](/pagina-web-para-negocios-hispanos-usa). Y si quieres hacer números antes, revisa [cuánto cuesta una página web](/blog/cuanto-cuesta-una-pagina-web-en-cuenca) y [cuánto tiempo tarda hacerla](/blog/cuanto-tiempo-tarda-hacer-pagina-web).
 
 ---
 

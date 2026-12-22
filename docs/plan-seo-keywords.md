@@ -31,6 +31,8 @@
 - **Datos de confianza:** se retiraron "+50 proyectos", "24/7", "A+" y "Resultados garantizados" de `/servicios/desarrollo-web-profesional`, y "Experto SEO" del schema de la home. Se reemplazaron por afirmaciones verificables.
 - **2.4 Precios:** queda en pausa hasta tener rangos confirmados.
 - **Titles sin sufijo de marca** (15 dic 2026): no se añade "| Sebastián Armijos" al final de los titles; ese espacio es para la keyword. El nombre del sitio en Google sale del schema `WebSite`. Solo `/sobre-mi` lo lleva, porque ahí es el tema.
+- **Precios para EE.UU.** (22 dic 2026): confirmados para la landing 2.3: landing page desde $600, web informativa desde $1.200 y web con blog y SEO desde $2.200.
+- **Sitios bilingües** (22 dic 2026): no se ofrecen por ahora en la landing 2.3.
 - **3.5:** no se crea como artículo nuevo. Se amplía `/blog/servicios-posicionamiento-seo-ecuador` o se enfoca solo en "agencia de diseño web", para no competir con los artículos existentes.
 - [x] **Fase 0 (bases técnicas), completada en la rama `seo/plan-keywords`:** va antes de la Fase 1. Para verificar cada tarea: `npm run build && npm run check:seo`. Incluye centralizar los servicios en `src/config/services.ts`, crear componentes de servicio reutilizables, un helper de schema con `@id`, los props `noindex`/`ogImage` en el layout, corregir `llms.txt`, el `<main>` anidado, el LCP lazy, la imagen OG por defecto y `og:locale`, y un script de verificación del build.
 
@@ -154,7 +156,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
   - Principal: **consultor SEO** (US 170 · EC 20 subiendo). Secundarias: consultoría SEO, especialista en SEO, experto SEO, posicionamiento SEO, posicionamiento web.
   - Nuevo title y H1 orientados a "Consultor SEO", válidos para Ecuador y EE.UU. (no limitar a Ecuador). **No cambies el slug.**
   - FAQs: qué hace un consultor SEO, diferencia con una agencia SEO y cuánto tarda en verse resultados.
-- [x] **1.4 `/blog/como-crear-pagina-web`** (pendiente: enlazar desde la sección 15 a la landing 2.3 y desde la sección 6 al artículo 3.4 cuando existan)
+- [x] **1.4 `/blog/como-crear-pagina-web`** (pendiente: enlazar desde la sección 6 al artículo 3.4 cuando exista)
   - Añade la intención **"crear página web para mi negocio"** (US 260, +1.100%; además "crear páginas web" EC 720 · US 480).
   - Nueva sección H2 "Cómo crear una página web para tu negocio", con un CTA a la landing de la tarea 2.3.
   - Sección breve "Wix vs. página web a medida", que luego enlazará al artículo de la fase 3.
@@ -168,7 +170,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
 - [x] **2.2 Servicio de desarrollo de aplicaciones web / software a medida** (sugerido: `/servicios/desarrollo-aplicaciones-web`)
   - Principal: **desarrollo de aplicaciones web** (EC aplicaciones web 210; desarrollo de aplicaciones web +67%). Secundarias: software a medida, programación web, desarrollador full stack.
   - Menciona el stack real: Laravel, Next.js, Astro, MySQL. Añádelo a `/servicios` y enlázalo desde la home.
-- [ ] **2.3 Landing "Crear página web para tu negocio" para EE.UU.** (sugerido: `/pagina-web-para-negocios-hispanos-usa` o similar; propón el slug)
+- [x] **2.3 Landing "Crear página web para tu negocio" para EE.UU.** (`/pagina-web-para-negocios-hispanos-usa`; pendiente de Sebastián: métodos de pago e imagen propia)
   - Principal: **crear página web para negocio** (US 260, +1.100%). Secundarias: crear una página web para mi negocio, diseño de páginas web, agencia de diseño web.
   - Enfoque: negocios hispanos en EE.UU., sitio bilingüe opcional y precios en USD (TODO: confirmar precios).
 - [ ] **2.4 Página de precios** (sugerido: `/precios`)
