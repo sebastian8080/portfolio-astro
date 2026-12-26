@@ -13,7 +13,7 @@ draft: false
 
 **En Cuenca, una página web profesional cuesta en 2026 entre $250 y $800 si es una landing page o un sitio informativo sencillo, entre $800 y $2.500 si es un sitio corporativo con blog y SEO, y desde $1.200 si es una tienda online.** A eso hay que sumarle dominio, hosting e IVA, que casi nunca aparecen en el primer número que te dan. Más abajo te explico qué incluye cada rango, cuáles son los costos que nadie menciona y cómo comparar dos cotizaciones sin llevarte sorpresas.
 
-"¿Y cuánto me sale una página web?" es de las preguntas que más me llegan por WhatsApp. Y entiendo por qué: buscas en Google y encuentras ofertas de $80 en Facebook, agencias que no publican precios y cotizaciones de $3.000 por algo que, a simple vista, parece lo mismo. La idea de este artículo es que termines de leerlo sabiendo cuánto deberías pagar por lo que realmente necesitas, y qué preguntar antes de firmar con quien sea (conmigo o con otra persona).
+"¿Y cuánto me sale una página web?" es de las preguntas que más me llegan por WhatsApp. Y entiendo por qué: buscas en Google y encuentras ofertas de $80 en Facebook, agencias que no publican precios y cotizaciones de $3.000 por algo que, a simple vista, parece lo mismo. La idea de este artículo es que termines de leerlo sabiendo cuánto deberías pagar por lo que realmente necesitas, y qué preguntar antes de firmar con cualquier proveedor.
 
 ---
 
