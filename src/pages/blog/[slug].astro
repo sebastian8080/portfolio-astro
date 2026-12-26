@@ -139,6 +139,7 @@ const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICom
             src={entry.data.image.url}
             alt={entry.data.image.alt}
             class="w-full h-full object-cover"
+            style={entry.data.image.position && `object-position: ${entry.data.image.position}`}
           />
           <div class="absolute bottom-0 left-0 right-0 z-20 p-6 md:p-12">
             <div class="container mx-auto">

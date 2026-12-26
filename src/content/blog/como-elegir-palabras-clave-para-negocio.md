@@ -263,7 +263,7 @@ Sí, es recomendable optimizarlas con el tiempo.
 No, deben usarse de forma natural.
 
 ### ¿Son importantes las palabras clave locales?
-Sí, especialmente para negocios físicos.
+Sí, especialmente para negocios físicos. Combínalas con una ficha bien hecha: aquí explico [cómo aparecer en Google Maps](/blog/como-aparecer-en-google-maps).
 
 ### ¿Cuánto tarda en funcionar el SEO?
 Entre 3 y 6 meses, dependiendo de la estrategia.

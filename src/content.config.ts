@@ -13,6 +13,8 @@ const blogCollection = defineCollection({
     image: z.object({
       url: z.string(),
       alt: z.string(),
+      /** Encuadre en la cabecera del artículo (CSS object-position), p. ej. "50% 10%". */
+      position: z.string().optional(),
     }).optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),

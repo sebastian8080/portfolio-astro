@@ -25,6 +25,7 @@ Desarrollador de Software en Cuenca, Azuay, Ecuador. Contratar a un desarrollado
 
 - [Guía completa de SEO para desarrolladores web](https://sebasarmijos.dev/blog/guia-completa-seo): SEO técnico paso a paso — robots.txt, Core Web Vitals, datos estructurados y checklist de lanzamiento.
 - [Cómo crear una página web desde cero en 2026](https://sebasarmijos.dev/blog/como-crear-pagina-web): Guía práctica sobre dominio, hosting, WordPress, constructores visuales y desarrollo a medida.
+- [Cómo aparecer en Google Maps con tu negocio](https://sebasarmijos.dev/blog/como-aparecer-en-google-maps): Guía paso a paso para crear, verificar y completar la ficha de Google Business Profile, pedir reseñas y resolver por qué un negocio no aparece.
 - [GEO: cómo aparecer en ChatGPT y otras IA](https://sebasarmijos.dev/blog/como-aparecer-en-chatgpt-y-otras-ia): Qué es el Generative Engine Optimization y cómo lograr que motores de IA generativa citen tu negocio.
 - [Cómo elegir una agencia de marketing en Ecuador](https://sebasarmijos.dev/blog/elegir-agencia-marketing-ecuador): Criterios para evaluar agencias de marketing digital en el mercado ecuatoriano.
 - [Servicios de posicionamiento SEO en Ecuador](https://sebasarmijos.dev/blog/servicios-posicionamiento-seo-ecuador): Dónde y cómo contratar posicionamiento SEO profesional en Ecuador.

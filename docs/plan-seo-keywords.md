@@ -34,6 +34,7 @@
 - **Precios para EE.UU.** (22 dic 2026): confirmados para la landing 2.3: landing page desde $600, web informativa desde $1.200 y web con blog y SEO desde $2.200.
 - **Sitios bilingües** (22 dic 2026): no se ofrecen por ahora en la landing 2.3.
 - **3.5:** no se crea como artículo nuevo. Se amplía `/blog/servicios-posicionamiento-seo-ecuador` o se enfoca solo en "agencia de diseño web", para no competir con los artículos existentes.
+- **3.3 cambia de enfoque** (25 dic 2026): pasa de "SEO local" a "cómo aparecer en Google Maps" para no competir con `/servicios/seo-local`. En los enlaces internos, el texto "SEO local" apunta siempre a la página de servicio.
 - [x] **Fase 0 (bases técnicas), completada en la rama `seo/plan-keywords`:** va antes de la Fase 1. Para verificar cada tarea: `npm run build && npm run check:seo`. Incluye centralizar los servicios en `src/config/services.ts`, crear componentes de servicio reutilizables, un helper de schema con `@id`, los props `noindex`/`ogImage` en el layout, corregir `llms.txt`, el `<main>` anidado, el LCP lazy, la imagen OG por defecto y `og:locale`, y un script de verificación del build.
 
 ---
@@ -183,7 +184,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
 |---|---|---|---|
 | - [ ] 3.1 | SEO en marketing digital: qué es y cómo encaja en tu estrategia | seo en marketing digital | US 5.400 · EC 30 (+250%) |
 | - [ ] 3.2 | SEO vs SEM: diferencias y cuándo usar cada uno | seo sem / seo y sem | US 880 · EC 210 |
-| - [ ] 3.3 | Guía de SEO local y Google Business Profile para negocios | seo local | US 9.900 (complementa 2.1) |
+| - [x] 3.3 | Cómo aparecer en Google Maps con tu negocio paso a paso (`/blog/como-aparecer-en-google-maps`) | cómo aparecer en google maps | Por consultar en el Planificador (complementa 2.1) |
 | - [ ] 3.4 | Wix vs. página web a medida: ¿qué le conviene a tu negocio? | crear página web con Wix | EC 40 (+33%) · US 30 |
 | - [ ] 3.5 | Cómo elegir una agencia de SEO o de diseño web | agencia de seo / agencia de diseño web | US 390 + 320 · EC 90 |
 | - [ ] 3.6 | Diseño UX/UI: qué es y cómo afecta tus conversiones | diseño ux ui | EC 170 (+24%) · US 90 |
@@ -206,7 +207,7 @@ No se publican hasta confirmarlos. Se anotan aquí y no como comentarios HTML, p
 - Home → 1.2, 1.3, 2.1, 2.2
 - 1.2 Desarrollo web → 2.4 Precios, blog cuánto cuesta (Cuenca), 3.4 Wix vs a medida, 3.6 UX/UI
 - 1.3 Consultor SEO → 2.1 SEO local, /servicios/auditoria-tecnica, 3.1, 3.2, 3.5
-- 2.1 SEO local ↔ 3.3 Guía SEO local
+- 2.1 SEO local ↔ 3.3 Cómo aparecer en Google Maps
 - Blog (posicionamiento SEO en Ecuador, aparecer en ChatGPT, crear página web y E-E-A-T) → 2.1 SEO local
 - 2.3 Landing EE.UU. ↔ blog cómo crear página web, 2.4 Precios
 - 2.2 Aplicaciones web ↔ 3.7 Programación web, 3.8 Full stack
@@ -236,4 +237,4 @@ No se publican hasta confirmarlos. Se anotan aquí y no como comentarios HTML, p
    - Zona horaria: Ecuador está en UTC−5, la misma hora del Este de EE.UU. en invierno y una hora de diferencia en verano.
    - Métodos de pago internacionales (TODO: cuáles se aceptan).
    - Reuniones por videollamada y WhatsApp; ofrecer sitios bilingües (español/inglés) como servicio.
-7. **Donde de verdad se gana en EE.UU.:** con contenido informativo (3.3 SEO local, 3.1 SEO en marketing digital, 3.2 SEO vs SEM). Una página de servicio de un consultor en Ecuador difícilmente posiciona para búsquedas locales de EE.UU., pero un buen artículo sí, y desde ahí se enlaza a la landing 2.3.
+7. **Donde de verdad se gana en EE.UU.:** con contenido informativo (3.3 Google Maps, 3.1 SEO en marketing digital, 3.2 SEO vs SEM). Una página de servicio de un consultor en Ecuador difícilmente posiciona para búsquedas locales de EE.UU., pero un buen artículo sí, y desde ahí se enlaza a la landing 2.3.
