@@ -92,7 +92,7 @@ export const services: Service[] = [
       "Sistema para pedir y responder reseñas",
       "Alta en Bing Places y Yelp",
     ],
-    imagen: "/assets/optimizacion-motores-busqueda-seo.webp",
+    imagen: "/assets/seo-local.webp",
     icono: "fas fa-location-dot",
     color: "bg-red-500",
     guide: {

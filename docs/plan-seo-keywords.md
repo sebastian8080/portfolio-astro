@@ -170,7 +170,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
 - [x] **2.2 Servicio de desarrollo de aplicaciones web / software a medida** (sugerido: `/servicios/desarrollo-aplicaciones-web`)
   - Principal: **desarrollo de aplicaciones web** (EC aplicaciones web 210; desarrollo de aplicaciones web +67%). Secundarias: software a medida, programación web, desarrollador full stack.
   - Menciona el stack real: Laravel, Next.js, Astro, MySQL. Añádelo a `/servicios` y enlázalo desde la home.
-- [x] **2.3 Landing "Crear página web para tu negocio" para EE.UU.** (`/pagina-web-para-negocios-hispanos-usa`; pendiente de Sebastián: métodos de pago e imagen propia)
+- [x] **2.3 Landing "Crear página web para tu negocio" para EE.UU.** (`/pagina-web-para-negocios-hispanos-usa`; pendiente de Sebastián: métodos de pago)
   - Principal: **crear página web para negocio** (US 260, +1.100%). Secundarias: crear una página web para mi negocio, diseño de páginas web, agencia de diseño web.
   - Enfoque: negocios hispanos en EE.UU., sitio bilingüe opcional y precios en USD (TODO: confirmar precios).
 - [ ] **2.4 Página de precios** (sugerido: `/precios`)
