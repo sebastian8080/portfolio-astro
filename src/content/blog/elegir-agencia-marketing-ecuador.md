@@ -107,7 +107,7 @@ Antes de contratar, es importante conocer qué servicios puede ofrecer una agenc
 
 ### SEO o posicionamiento web
 
-Ayuda a que tu página aparezca en los primeros resultados de búsqueda.
+Ayuda a que tu página aparezca en los primeros resultados de búsqueda. Aquí explico qué papel cumple el [SEO en marketing digital](/blog/seo-en-marketing-digital) junto a los demás canales.
 
 ### Publicidad digital
 
