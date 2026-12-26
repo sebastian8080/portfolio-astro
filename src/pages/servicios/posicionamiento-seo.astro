@@ -442,7 +442,6 @@ const pageSchema = serviceSchema({
           envío una propuesta con precio cerrado antes de empezar.
         </p>
       </div>
-      <!-- TODO Sebastián: añadir precios reales en `plans[].price` (frontmatter) -->
       <div data-animate-group="up" data-animate-stagger="0.1" class="grid md:grid-cols-3 gap-8">
         {
           plans.map((plan) => (
@@ -473,7 +472,6 @@ const pageSchema = serviceSchema({
     </section>
 
     <!-- CASO REAL -->
-    <!-- TODO Sebastián: añadir caso real con cifras en `caseStudy` (frontmatter). La sección se oculta mientras esté vacío. -->
     {
       caseStudy && (
         <section class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-8 md:p-14">

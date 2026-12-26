@@ -166,7 +166,7 @@ Este trabajo de construcción de autoridad conecta directamente con lo que ya cu
 
 ## 10. Google Business Profile y las respuestas de IA con intención local
 
-Para negocios con presencia local —como el tuyo o el de tus clientes—, el **Google Business Profile (GBP)** es una de las fuentes que Gemini y los AI Overviews consultan con más frecuencia para responder preguntas del tipo "¿quién hace X cerca de mí?".
+Para negocios con presencia local —como el tuyo o el de tus clientes—, el **Google Business Profile (GBP)** es una de las fuentes que Gemini y los AI Overviews consultan con más frecuencia para responder preguntas del tipo "¿quién hace X cerca de mí?". Optimizar esa ficha es la base del [SEO local](/servicios/seo-local).
 
 Un GBP completo, con categoría correcta, horario actualizado, descripción específica (no genérica) y reseñas recientes, es tan importante para el GEO local como tu propio sitio web. Si tu perfil está incompleto o suspendido silenciosamente, ninguna estrategia de contenido en tu blog va a compensar esa ausencia en las respuestas con intención local.
 

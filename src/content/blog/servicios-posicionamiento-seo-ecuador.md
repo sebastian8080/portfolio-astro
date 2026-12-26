@@ -1,5 +1,5 @@
 ---
-title: "Cómo elegir una agencia SEO en Ecuador: precios, plazos y errores"
+title: "Agencia SEO en Ecuador: cómo elegir, precios y plazos"
 h1text: "Cómo elegir posicionamiento SEO en Ecuador: qué buscar antes de contratar"
 description: "Guía para contratar posicionamiento SEO en Ecuador: qué evaluar, cuánto cuesta, cuánto tarda en dar resultados y qué errores evitar."
 pubDate: 2026-02-06
@@ -98,7 +98,7 @@ En Ecuador puedes contratar cuatro tipos principales de servicio SEO: local, nac
 
 ### SEO Local
 
-Ideal para negocios que quieren atraer clientes en una ciudad específica, como Quito, Guayaquil o Cuenca. Incluye trabajar tu perfil de Google Business Profile, las reseñas y la presencia en Google Maps.
+Ideal para negocios que quieren atraer clientes en una ciudad específica, como Quito, Guayaquil o Cuenca. Incluye trabajar tu perfil de Google Business Profile, las reseñas y la presencia en Google Maps. Aquí explico qué incluye mi servicio de [SEO local](/servicios/seo-local).
 
 ### SEO Nacional
 
@@ -199,8 +199,6 @@ Es fundamental que presenten reportes periódicos con métricas que puedas compr
 ## Precios del posicionamiento SEO en Ecuador
 
 El precio del posicionamiento SEO en Ecuador depende sobre todo de la competencia de tu sector, el tamaño de tu sitio y cuántas ciudades o países quieres cubrir. Lo habitual es pagar una cuota mensual por un plan con alcance definido, no un pago único.
-
-<!-- TODO Sebastián: añadir rangos de precio reales en USD para cada plan (básico, intermedio, completo) -->
 
 ### Qué suele incluir cada tipo de plan
 
@@ -328,8 +326,6 @@ Cuando revises casos de éxito, fíjate en que incluyan:
 - **Acciones realizadas:** qué se trabajó y en qué orden.
 - **Resultados con fechas:** tráfico orgánico, posiciones y, sobre todo, consultas o ventas.
 - **Capturas de Search Console o Analytics**, no solo afirmaciones.
-
-<!-- TODO Sebastián: añadir caso real con cifras (tipo de negocio, ciudad, situación inicial, acciones y resultados con fechas) -->
 
 El SEO permite que pequeñas y medianas empresas compitan con marcas más grandes, siempre que el trabajo sea constante y se mida bien.
 

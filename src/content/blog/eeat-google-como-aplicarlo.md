@@ -165,7 +165,7 @@ Si a tu página le faltan varias de estas piezas, ya sabes por dónde empezar.
 ### Confianza: haz que todo se pueda verificar
 
 - Muestra **dirección, teléfono, WhatsApp y correo** reales.
-- Mantén tu información **idéntica** en tu web, Google Maps y redes sociales.
+- Mantén tu información **idéntica** en tu web, Google Maps y redes sociales. También es una de las bases del [SEO local](/servicios/seo-local).
 - Usa **HTTPS**, mantén el sitio actualizado y publica tu **política de privacidad**.
 - **Cita tus fuentes** y actualiza los artículos cuando cambie la información.
 - Evita promesas exageradas como "resultados garantizados" o "100 % de éxito".

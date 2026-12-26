@@ -192,6 +192,13 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
 
 Requisitos de cada artículo: más de 1.200 palabras (salvo el 3.8), índice, FAQs al final, 3 o más enlaces internos (a los servicios correspondientes y a artículos relacionados), CTA a `/contacto` y schema `BlogPosting`.
 
+### Datos pendientes de Sebastián
+
+No se publican hasta confirmarlos. Se anotan aquí y no como comentarios HTML, porque esos comentarios quedan visibles en el código fuente de la página.
+
+- [ ] **Precios de SEO en USD** (básico, intermedio y completo): en `plans[].price` de `/servicios/posicionamiento-seo` y en la sección "Precios del posicionamiento SEO en Ecuador" de `/blog/servicios-posicionamiento-seo-ecuador`.
+- [ ] **Caso real con cifras** (tipo de negocio, ciudad, situación inicial, acciones y resultados con fechas): en `caseStudy` de `/servicios/posicionamiento-seo` (la sección se oculta mientras esté vacío) y en la sección "Casos de éxito" del mismo artículo.
+
 ---
 
 ## 5. Mapa de enlaces internos
@@ -200,6 +207,7 @@ Requisitos de cada artículo: más de 1.200 palabras (salvo el 3.8), índice, FA
 - 1.2 Desarrollo web → 2.4 Precios, blog cuánto cuesta (Cuenca), 3.4 Wix vs a medida, 3.6 UX/UI
 - 1.3 Consultor SEO → 2.1 SEO local, /servicios/auditoria-tecnica, 3.1, 3.2, 3.5
 - 2.1 SEO local ↔ 3.3 Guía SEO local
+- Blog (posicionamiento SEO en Ecuador, aparecer en ChatGPT, crear página web y E-E-A-T) → 2.1 SEO local
 - 2.3 Landing EE.UU. ↔ blog cómo crear página web, 2.4 Precios
 - 2.2 Aplicaciones web ↔ 3.7 Programación web, 3.8 Full stack
 - 3.5 Agencia SEO ↔ /blog/elegir-agencia-marketing-ecuador
