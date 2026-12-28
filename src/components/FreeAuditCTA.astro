@@ -1,4 +1,6 @@
 ---
+// Revisión rápida gratuita: 2 o 3 observaciones. La auditoría completa es de
+// pago (/servicios/auditoria-tecnica), por eso aquí no se usa "auditoría".
 const checkItems = [
   "Velocidad y rendimiento (PageSpeed Insights)",
   "Errores de SEO que Google puede estar penalizando",
@@ -18,8 +20,8 @@ const checkItems = [
           ¿Tu sitio web podría estar perdiendo clientes?
         </h2>
         <p class="text-lg text-purple-100 mb-8 leading-relaxed">
-          Te envío un análisis gratuito de tu sitio web en menos de 48 horas, con los puntos exactos que están
-          frenando que Google te muestre más y que tus visitantes se conviertan en clientes.
+          Te envío una revisión rápida y gratuita de tu sitio web en menos de 48 horas, con las 2 o 3 mejoras
+          más importantes para que Google te muestre más y tus visitantes se conviertan en clientes.
         </p>
         <ul class="space-y-3">
           {
@@ -40,7 +42,7 @@ const checkItems = [
       >
 
         <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100">
-          Solicitar auditoría gratuita
+          Solicitar revisión rápida gratuita
         </h3>
 
         <div>
@@ -99,7 +101,7 @@ const checkItems = [
           type="submit"
           class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-[1.01] shadow-md disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
         >
-          Quiero mi auditoría gratuita
+          Quiero mi revisión gratuita
         </button>
 
         <p id="audit-success" class="hidden text-center text-green-600 dark:text-green-400 font-semibold">
@@ -146,7 +148,7 @@ const checkItems = [
       errorMsg.classList.remove("hidden");
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Quiero mi auditoría gratuita";
+      submitBtn.textContent = "Quiero mi revisión gratuita";
     }
   });
 </script>

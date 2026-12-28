@@ -3,7 +3,7 @@ title: "Agencia SEO en Ecuador: cómo elegir, precios y plazos"
 h1text: "Cómo elegir posicionamiento SEO en Ecuador: qué buscar antes de contratar"
 description: "Guía para contratar posicionamiento SEO en Ecuador: qué evaluar, cuánto cuesta, cuánto tarda en dar resultados y qué errores evitar."
 pubDate: 2026-02-06
-updatedDate: 2026-11-11
+updatedDate: 2026-12-28
 author: "Sebastián Armijos"
 image:
   url: "/assets/blog/posicionamiento-seo-ecuador.webp"
@@ -207,6 +207,17 @@ El precio del posicionamiento SEO en Ecuador depende sobre todo de la competenci
 | **Básico**     | Negocios locales con un sitio pequeño          | Auditoría inicial, optimización on page de las páginas principales, Google Business Profile y reporte mensual         |
 | **Intermedio** | Pymes que compiten en su ciudad o a nivel país | Todo lo del básico, investigación de palabras clave, contenido mensual para el blog y correcciones de SEO técnico      |
 | **Completo**   | Empresas en sectores competitivos o con e-commerce | Todo lo anterior, estrategia de enlaces, SEO para varias ciudades o países y optimización para respuestas de IA     |
+
+### Cuánto cobro por el posicionamiento SEO
+
+Para que tengas una referencia concreta, estos son mis precios para negocios de Ecuador, sin IVA:
+
+| Servicio | Precio | Qué incluye |
+| --- | --- | --- |
+| **Auditoría inicial** | $150 + IVA, pago único | Revisión técnica, de contenido y de tu ficha de Google, lista de prioridades y reunión |
+| **Plan Básico** | $250 + IVA al mes, mínimo 3 meses | Mejoras en las páginas principales, correcciones técnicas, ficha de Google y reporte mensual |
+
+Si contratas el plan después de la auditoría, su costo se descuenta del primer mes. Los artículos, las tiendas online y los proyectos en varias ciudades se cotizan aparte. Puedes ver el detalle en mi página de [consultor SEO](/servicios/posicionamiento-seo#planes).
 
 ### Qué factores suben el precio
 

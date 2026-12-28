@@ -3,6 +3,7 @@ import Layout from "../../layouts/layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import ServiceHero from "../../components/ServiceHero.astro";
 import ServiceCTA from "../../components/ServiceCTA.astro";
+import { SEO_PRICING } from "../../config/pricing";
 ---
 
 <Layout
@@ -29,19 +30,19 @@ import ServiceCTA from "../../components/ServiceCTA.astro";
   </ServiceHero>
 
   <div class="container mx-auto px-4 py-16 space-y-24">
-    <!-- STATS STRIP -->
+    <!-- LO QUE INCLUYE (afirmaciones verificables) -->
     <section data-animate-group="up" data-animate-stagger="0.08" class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
       {
         [
-          { num: "+100", label: "Puntos auditados" },
-          { num: "48h", label: "Entrega del informe" },
-          { num: "100%", label: "Errores identificados" },
-          { num: "A+", label: "Rendimiento objetivo" },
-        ].map((stat) => (
+          { icon: "fa-list-ol", label: "Informe con prioridades" },
+          { icon: "fa-clock", label: "Entrega en 5 días hábiles" },
+          { icon: "fa-comments", label: "Reunión incluida" },
+          { icon: "fa-tag", label: "Se descuenta del Plan Básico" },
+        ].map((item) => (
           <div data-animate-item class="bg-gray-100 dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-            <p class="text-4xl font-extrabold text-purple-700">{stat.num}</p>
-            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">
-              {stat.label}
+            <i class={`fa-solid ${item.icon} text-3xl text-purple-700 dark:text-purple-400`} />
+            <p class="text-sm font-semibold text-gray-700 dark:text-gray-200 mt-3">
+              {item.label}
             </p>
           </div>
         ))
@@ -119,7 +120,10 @@ import ServiceCTA from "../../components/ServiceCTA.astro";
             "Auditoría de <strong>seguridad</strong> (certificados SSL, vulnerabilidades).",
             "Revisión del marcado de <strong>datos estructurados</strong> (Schema Markup).",
             "Evaluación de la <strong>arquitectura de la información</strong> y la navegación.",
+            "Revisión del <strong>contenido</strong> de tus páginas principales.",
+            "Revisión de tu <strong>ficha de Google</strong>, si atiendes a clientes en persona.",
             "<strong>Informe detallado</strong> con recomendaciones priorizadas y plan de acción.",
+            "<strong>Reunión</strong> para explicarte los resultados y resolver dudas.",
           ].map((item) => (
             <div data-animate-item class="flex items-start gap-4 bg-white dark:bg-gray-700 rounded-xl p-5 shadow-sm">
               <div class="w-8 h-8 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center shrink-0 mt-0.5">
@@ -130,6 +134,21 @@ import ServiceCTA from "../../components/ServiceCTA.astro";
           ))
         }
       </div>
+    </section>
+
+    <!-- PRECIO -->
+    <section id="precio" data-animate="up" class="text-center">
+      <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
+        ¿Cuánto cuesta la auditoría?
+      </h2>
+      <p class="mt-6 text-gray-900 dark:text-gray-100">
+        <span class="text-5xl font-extrabold">{SEO_PRICING.audit}</span>{" "}
+        <span class="text-gray-600 dark:text-gray-300">{SEO_PRICING.taxNote} · pago único</span>
+      </p>
+      <p class="text-gray-600 dark:text-gray-300 mt-4 max-w-2xl mx-auto leading-relaxed">
+        Es el precio para negocios de Ecuador con un sitio pequeño e incluye el informe y la reunión, pero no la aplicación de los cambios. Recibes el informe en un máximo de 5 días hábiles desde el pago y la entrega de los accesos. Si después contratas el{" "}
+        <a href="/servicios/posicionamiento-seo#planes" class="text-purple-600 dark:text-purple-400 font-semibold underline">Plan Básico de SEO</a>, se descuenta del primer mes. Las tiendas online, los sitios grandes y los proyectos de EE. UU. se cotizan aparte. El precio no incluye IVA.
+      </p>
     </section>
 
     <ServiceCTA ctaLabel="¡Agenda tu auditoría hoy!">

@@ -5,6 +5,7 @@ import ServiceHero from "../../components/ServiceHero.astro";
 import ServiceCTA from "../../components/ServiceCTA.astro";
 import FAQSection from "../../components/FAQSection.astro";
 import { serviceSchema } from "../../lib/schema";
+import { SEO_PRICING } from "../../config/pricing";
 
 // Keyword principal: "consultor SEO". Secundarias: consultoría SEO,
 // especialista en SEO, experto SEO, posicionamiento SEO, posicionamiento web.
@@ -95,41 +96,35 @@ const audiences = [
   },
 ];
 
-// TODO Sebastián: añadir precios reales (o "desde $X/mes") en el campo `price`
-// de cada plan. Mientras sea null se muestra "Precio según propuesta".
+// Precios para Ecuador (src/config/pricing.ts). EE. UU. se cotiza aparte.
 const plans = [
   {
-    name: "Básico",
-    forWho: "Negocios locales con un sitio pequeño",
-    price: null as string | null,
+    name: "Auditoría inicial",
+    forWho: "Para saber por qué tu negocio no aparece en Google",
+    price: SEO_PRICING.audit,
+    period: "pago único",
     items: [
-      "Auditoría técnica inicial",
-      "Optimización on page de las páginas principales",
-      "Google Business Profile",
+      "Revisión técnica y de contenido de tu sitio",
+      "Revisión de tu ficha de Google",
+      "Lista de mejoras ordenadas por prioridad",
+      "Reunión para explicarte los resultados",
+    ],
+    note: "No incluye aplicar los cambios. Si contratas el Plan Básico, se descuenta del primer mes.",
+    cta: "Pedir mi auditoría",
+  },
+  {
+    name: "Plan Básico",
+    forWho: "Para negocios locales y pymes con un sitio pequeño",
+    price: SEO_PRICING.basicMonthly,
+    period: "al mes",
+    items: [
+      "Mejoras en tus páginas principales",
+      "Correcciones de SEO técnico",
+      "Optimización de tu ficha de Google",
       "Reporte mensual",
     ],
-  },
-  {
-    name: "Intermedio",
-    forWho: "Pymes que compiten en su ciudad o a nivel país",
-    price: null as string | null,
-    items: [
-      "Todo lo del plan básico",
-      "Investigación de palabras clave",
-      "Contenido mensual para tu blog",
-      "Correcciones de SEO técnico",
-    ],
-  },
-  {
-    name: "Completo",
-    forWho: "Sectores competitivos, varias ciudades o e-commerce",
-    price: null as string | null,
-    items: [
-      "Todo lo del plan intermedio",
-      "Estrategia de enlaces",
-      "SEO local para varias ciudades o países",
-      "Optimización para respuestas de IA",
-    ],
+    note: `Mínimo ${SEO_PRICING.minMonths} meses, con pago por adelantado cada mes. No incluye artículos, anuncios ni rediseño de la web.`,
+    cta: "Empezar con el Plan Básico",
   },
 ];
 
@@ -158,7 +153,7 @@ const seoFaqs = [
   {
     question: "¿Cuánto cuesta una consultoría SEO?",
     answer:
-      "Depende de la competencia de tu sector, el tamaño de tu sitio y cuántas ciudades o países quieres cubrir. Normalmente se trabaja con un <strong>plan mensual</strong> con alcance definido. Antes de empezar reviso tu sitio y te envío una <strong>propuesta con precio cerrado</strong>, sin compromisos.",
+      `En Ecuador, la <strong>auditoría inicial cuesta ${SEO_PRICING.audit}</strong> (pago único) y el <strong>Plan Básico, ${SEO_PRICING.basicMonthly} al mes</strong>, con un mínimo de ${SEO_PRICING.minMonths} meses. Si contratas el plan después de la auditoría, su costo se descuenta del primer mes. Los proyectos con artículos, varias ciudades o tienda online, y los de Estados Unidos, se cotizan aparte. Los precios no incluyen IVA.`,
   },
   {
     question: "¿Cuánto tarda el SEO en dar resultados?",
@@ -435,23 +430,24 @@ const pageSchema = serviceSchema({
     <section id="planes">
       <div data-animate="up" class="text-center mb-12">
         <h2 class="text-3xl md:text-4xl font-bold" style="color: #6a1a7b;">
-          Planes de posicionamiento SEO: qué incluye cada uno
+          Precios de posicionamiento SEO en Ecuador
         </h2>
         <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
-          Todos los planes empiezan con una auditoría y se ajustan a tu sector. Te
-          envío una propuesta con precio cerrado antes de empezar.
+          Empieza por una auditoría para saber qué mejorar o pasa directo al plan
+          mensual. Los precios no incluyen IVA.
         </p>
       </div>
-      <div data-animate-group="up" data-animate-stagger="0.1" class="grid md:grid-cols-3 gap-8">
+      <div data-animate-group="up" data-animate-stagger="0.1" class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
         {
           plans.map((plan) => (
             <div data-animate-item class="flex flex-col border border-purple-100 dark:border-purple-900 bg-white dark:bg-gray-800 rounded-2xl p-8 shadow hover:shadow-xl transition-all duration-300">
               <h3 class="text-2xl font-bold text-purple-700 mb-1">{plan.name}</h3>
               <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">{plan.forWho}</p>
-              <p class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-6">
-                {plan.price ?? "Precio según propuesta"}
+              <p class="text-gray-900 dark:text-gray-100 mb-6">
+                <span class="text-4xl font-extrabold">{plan.price}</span>{" "}
+                <span class="text-gray-600 dark:text-gray-300">{SEO_PRICING.taxNote} · {plan.period}</span>
               </p>
-              <ul class="space-y-3 mb-8 flex-1">
+              <ul class="space-y-3 mb-6 flex-1">
                 {plan.items.map((item) => (
                   <li class="flex items-start gap-3 text-gray-700 dark:text-gray-300">
                     <i class="fa-solid fa-check text-purple-600 mt-1" />
@@ -459,16 +455,21 @@ const pageSchema = serviceSchema({
                   </li>
                 ))}
               </ul>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">{plan.note}</p>
               <a
                 href="/contacto"
                 class="inline-block text-center py-3 px-6 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-full transition-colors duration-300"
               >
-                Solicitar propuesta
+                {plan.cta}
               </a>
             </div>
           ))
         }
       </div>
+      <p data-animate="up" class="text-center text-gray-600 dark:text-gray-400 mt-8 max-w-2xl mx-auto">
+        ¿Necesitas artículos cada mes, varias ciudades, una tienda online o trabajas desde EE. UU.?{" "}
+        <a href="/contacto" class="text-purple-600 dark:text-purple-400 font-semibold underline">Pide una cotización a medida</a>.
+      </p>
     </section>
 
     <!-- CASO REAL -->

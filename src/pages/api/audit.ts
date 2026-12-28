@@ -19,12 +19,12 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const { error } = await resend.emails.send({
-    from: "Auditoría <leads@sebasarmijos.dev>",
+    from: "Revisión web <leads@sebasarmijos.dev>",
     to: "sebas31051999@gmail.com",
     replyTo: email,
-    subject: `Solicitud de auditoría gratuita de ${name}`,
+    subject: `Solicitud de revisión rápida gratuita de ${name}`,
     html: `
-      <h2>Nueva solicitud de auditoría web gratuita</h2>
+      <h2>Nueva solicitud de revisión rápida gratuita</h2>
       <p><strong>Nombre:</strong> ${name}</p>
       <p><strong>Email:</strong> ${email}</p>
       <p><strong>Sitio web:</strong> <a href="${websiteUrl}">${websiteUrl}</a></p>

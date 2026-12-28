@@ -36,6 +36,8 @@
 - **3.5:** no se crea como artículo nuevo. Se amplía `/blog/servicios-posicionamiento-seo-ecuador` o se enfoca solo en "agencia de diseño web", para no competir con los artículos existentes.
 - **3.3 cambia de enfoque** (25 dic 2026): pasa de "SEO local" a "cómo aparecer en Google Maps" para no competir con `/servicios/seo-local`. En los enlaces internos, el texto "SEO local" apunta siempre a la página de servicio.
 - **3.1 se centra en el papel del SEO junto a los demás canales** (26 dic 2026): no desarrolla qué es el SEO, precios ni contratación, para no competir con `/blog/servicios-posicionamiento-seo-ecuador`. La comparación SEO vs SEM queda para el 3.2.
+- **Precios de SEO para Ecuador** (28 dic 2026): auditoría inicial $150 (pago único, se descuenta del primer mes) y Plan Básico $250 al mes, mínimo 3 meses. No incluyen IVA. La auditoría se entrega en 5 días hábiles desde el pago y los accesos; las 48 horas quedan solo para la revisión rápida gratuita. Lo demás y EE. UU. se cotizan aparte. Se leen de `src/config/pricing.ts`. Los tres planes anteriores se retiran.
+- **Revisión rápida gratuita** (28 dic 2026): sustituye a la "auditoría gratuita" del formulario, para no chocar con la auditoría de pago.
 - [x] **Fase 0 (bases técnicas), completada en la rama `seo/plan-keywords`:** va antes de la Fase 1. Para verificar cada tarea: `npm run build && npm run check:seo`. Incluye centralizar los servicios en `src/config/services.ts`, crear componentes de servicio reutilizables, un helper de schema con `@id`, los props `noindex`/`ogImage` en el layout, corregir `llms.txt`, el `<main>` anidado, el LCP lazy, la imagen OG por defecto y `og:locale`, y un script de verificación del build.
 
 ---
@@ -198,7 +200,7 @@ Requisitos de cada artículo: más de 1.200 palabras (salvo el 3.8), índice, FA
 
 No se publican hasta confirmarlos. Se anotan aquí y no como comentarios HTML, porque esos comentarios quedan visibles en el código fuente de la página.
 
-- [ ] **Precios de SEO en USD** (básico, intermedio y completo): en `plans[].price` de `/servicios/posicionamiento-seo` y en la sección "Precios del posicionamiento SEO en Ecuador" de `/blog/servicios-posicionamiento-seo-ecuador`.
+- [x] **Precios de SEO en USD** (28 dic 2026): ver "Decisiones".
 - [ ] **Caso real con cifras** (tipo de negocio, ciudad, situación inicial, acciones y resultados con fechas): en `caseStudy` de `/servicios/posicionamiento-seo` (la sección se oculta mientras esté vacío) y en la sección "Casos de éxito" del mismo artículo.
 
 ---

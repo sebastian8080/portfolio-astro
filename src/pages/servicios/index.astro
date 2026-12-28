@@ -10,6 +10,7 @@ import HomeBlogSection from "../../components/HomeBlogSection.astro";
 
 import { services as serviceConfig, serviceUrl } from "../../config/services";
 import { serviceListSchema } from "../../lib/schema";
+import { SEO_PRICING } from "../../config/pricing";
 
 const services = serviceConfig.map((service) => ({
   ...service,
@@ -28,12 +29,12 @@ const servicesFaqs = [
   {
     question: "¿Cuánto cuesta cada servicio?",
     answer:
-      "Depende del alcance de tu proyecto. Cada servicio tiene una <strong>propuesta personalizada</strong> según tus objetivos, así que te doy una cotización transparente después de conocer tu caso, sin costos ocultos.",
+      `En Ecuador, la <strong>auditoría técnica cuesta ${SEO_PRICING.audit}</strong> y el <strong>Plan Básico de SEO, ${SEO_PRICING.basicMonthly} al mes</strong> (precios sin IVA). El desarrollo web y los demás proyectos dependen del alcance: te envío una <strong>propuesta personalizada</strong> después de conocer tu caso, sin costos ocultos.`,
   },
   {
     question: "¿Cuánto tiempo toma completar un proyecto?",
     answer:
-      "Un sitio web a medida suele tomar entre <strong>2 y 6 semanas</strong> según su complejidad. Una auditoría técnica se entrega en <strong>48 horas</strong>. El posicionamiento SEO es un trabajo continuo, con resultados medibles desde los primeros meses.",
+      "Un sitio web a medida suele tomar entre <strong>2 y 6 semanas</strong> según su complejidad. Una auditoría técnica se entrega en <strong>5 días hábiles</strong>. El posicionamiento SEO es un trabajo continuo, con resultados medibles desde los primeros meses.",
   },
   {
     question: "¿Trabajas con negocios de cualquier ciudad de Ecuador?",
