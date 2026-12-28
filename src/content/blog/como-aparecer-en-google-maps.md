@@ -1,8 +1,9 @@
 ---
-title: "Cómo aparecer en Google Maps con tu negocio paso a paso"
-h1text: "Cómo Aparecer en Google Maps con tu Negocio: Guía Paso a Paso"
-description: "Aprende cómo aparecer en Google Maps con tu negocio: crea tu ficha gratis, verifícala, complétala bien y descubre qué hacer si no se muestra."
+title: "Cómo registrar tu negocio en Google y aparecer en Maps"
+h1text: "Cómo Registrar tu Negocio en Google y Aparecer en Google Maps"
+description: "Aprende cómo registrar tu negocio en Google y aparecer en Google Maps: crea tu ficha gratis, verifícala, complétala y resuelve si no se muestra."
 pubDate: 2026-12-25
+updatedDate: 2026-12-28
 author: "Sebastián Armijos"
 image:
   url: "/assets/blog/como-aparecer-en-google-maps.webp"
@@ -12,7 +13,7 @@ tags: ["SEO", "Google Maps", "Google Business Profile", "Negocios Locales", "Mar
 draft: false
 ---
 
-**Para aparecer en Google Maps con tu negocio, crea un Perfil de Empresa gratuito en [business.google.com/add](https://business.google.com/add), verifica que el negocio es tuyo y completa la ficha con tu categoría, tu horario, tus fotos y tu zona de servicio.** Después de enviar la verificación, Google puede tardar hasta 5 días hábiles en revisarla.
+**Para registrar tu negocio en Google y aparecer en Google Maps, crea un Perfil de Empresa gratuito en [business.google.com/add](https://business.google.com/add), verifica que el negocio es tuyo y completa la ficha con tu categoría, tu horario, tus fotos y tu zona de servicio.** Después de enviar la verificación, Google puede tardar hasta 5 días hábiles en revisarla. Es la misma herramienta que antes se llamaba **Google Mi Negocio**.
 
 Crear la ficha es la parte fácil. Los problemas suelen llegar después: la verificación se rechaza, el nombre incumple una norma o el negocio está en el mapa, pero nadie lo encuentra. En esta guía verás cada paso, qué pide Google en cada uno y qué revisar si tu negocio no aparece.
 
@@ -69,7 +70,7 @@ Busca el nombre de tu negocio en Google Maps. A veces ya hay una ficha que nadie
 
 No crees una segunda ficha para el mismo negocio: Google solo admite una por ubicación. Si otra persona ya la verificó, solicita la propiedad desde esa misma ficha.
 
-### Si no existe, créala desde cero
+### Si no existe, pon tu negocio en Google desde cero
 
 1. Entra en [business.google.com/add](https://business.google.com/add) con tu cuenta de Google.
 2. Selecciona **Añade tu empresa a Google**.
@@ -250,6 +251,10 @@ Una ficha completa también ayuda a que te mencionen los asistentes de IA. Lo ex
 
 ## 11. Preguntas frecuentes
 
+### ¿Cómo poner mi negocio en Google gratis?
+
+Crea un Perfil de Empresa con una cuenta de Google, añade tu categoría, tu dirección o zona de servicio y tus datos de contacto, y completa la verificación. No necesitas tener página web ni pagar anuncios.
+
 ### ¿Cuánto cuesta aparecer en Google Maps?
 
 Nada. Crear, reclamar y administrar un Perfil de Empresa es gratis, y no se puede pagar a Google por una mejor posición en los resultados locales. Solo pagas si contratas publicidad o la ayuda de un profesional.
@@ -266,9 +271,9 @@ Sí, siempre que visites a tus clientes o les hagas entregas. En ese caso debes 
 
 No. Google exige atención en persona, y los negocios que solo existen en internet no cumplen los requisitos. En ese caso conviene concentrarse en el SEO de la página web.
 
-### ¿Es lo mismo Google My Business que Google Business Profile?
+### ¿Google Mi Negocio es lo mismo que Google Business Profile?
 
-Sí. Google My Business es el nombre anterior. Hoy la herramienta se llama Google Business Profile o Perfil de Empresa en Google, y se administra desde la Búsqueda y Google Maps.
+Sí. Google Mi Negocio, o Google My Business en inglés, es el nombre anterior. Hoy la herramienta se llama Google Business Profile o Perfil de Empresa en Google, y se administra desde la Búsqueda y Google Maps.
 
 ### ¿Puedo tener una ficha en cada ciudad donde atiendo?
 
