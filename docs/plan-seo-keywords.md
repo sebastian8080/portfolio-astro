@@ -186,7 +186,7 @@ Otras páginas: /proyectos, /sobre-mi, /contacto.
 | # | Título sugerido | Keyword principal | Volumen |
 |---|---|---|---|
 | - [x] 3.1 | SEO en marketing digital: qué papel cumple en tu estrategia (`/blog/seo-en-marketing-digital`) | seo en marketing digital | US 5.400 · EC 30 (+250%) |
-| - [ ] 3.2 | SEO vs SEM: diferencias y cuándo usar cada uno | seo sem / seo y sem | US 880 · EC 210 |
+| - [x] 3.2 | SEO vs SEM: diferencias y cuál le conviene a tu negocio (`/blog/seo-vs-sem`) | seo vs sem / diferencia entre seo y sem | "seo vs sem": US 1.600 (puede incluir búsquedas en inglés) · EC 20; "diferencia entre seo y sem": US 20 · EC 50 (dic 2025 – nov 2026) |
 | - [x] 3.3 | Cómo registrar tu negocio en Google y aparecer en Maps (`/blog/como-aparecer-en-google-maps`) | registrar negocio en google / google mi negocio | "como registrar mi negocio en google": US 210 · EC 10; "google mi negocio": US 880 · EC 390; "cómo aparecer en google maps": US 40 · EC 10 (dic 2025 – nov 2026) |
 | - [ ] 3.4 | Wix vs. página web a medida: ¿qué le conviene a tu negocio? | crear página web con Wix | EC 40 (+33%) · US 30 |
 | - [ ] 3.5 | Cómo elegir una agencia de SEO o de diseño web | agencia de seo / agencia de diseño web | US 390 + 320 · EC 90 |

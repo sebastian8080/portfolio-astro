@@ -105,7 +105,7 @@ Cuando publiques un artículo, envíalo a tu lista. Las respuestas que recibas t
 
 Los anuncios muestran en poco tiempo qué búsquedas terminan en consultas, y con ese dato decides qué páginas trabajar en SEO.
 
-Pagar anuncios, eso sí, no mejora tu posición orgánica: [Google afirma](https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=es) que nunca acepta dinero por influir en el posicionamiento de sus resultados de búsqueda.
+Pagar anuncios, eso sí, no mejora tu posición orgánica: [Google afirma](https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=es) que nunca acepta dinero por influir en el posicionamiento de sus resultados de búsqueda. Si dudas entre los dos, compara costos y plazos en la guía de [SEO vs SEM](/blog/seo-vs-sem).
 
 ### SEO y respuestas de IA
 

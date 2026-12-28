@@ -364,7 +364,7 @@ Sí, el SEO se puede adaptar a empresas de todos los tamaños y sectores, aunque
 
 ### ¿Es mejor SEO o publicidad pagada?
 
-Ambos funcionan y se complementan: la publicidad pagada da visibilidad inmediata mientras pagas, y el SEO genera resultados más duraderos que no dependen de un presupuesto por clic. Para combinarlos con tus otros canales, lee la guía sobre [SEO en marketing digital](/blog/seo-en-marketing-digital).
+Ambos funcionan y se complementan: la publicidad pagada da visibilidad inmediata mientras pagas, y el SEO genera resultados más duraderos que no dependen de un presupuesto por clic. Aquí puedes ver la comparación completa de [SEO vs SEM](/blog/seo-vs-sem). Para combinarlos con tus otros canales, lee la guía sobre [SEO en marketing digital](/blog/seo-en-marketing-digital).
 
 ### ¿Se puede hacer SEO sin ayuda profesional?
 
